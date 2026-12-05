@@ -74,6 +74,9 @@ class EffectParameters:
     position_cycle_speed: int = 0  # Pan/Tilt speed DMX (0 = fastest on most fixtures)
     # Fixture offset for position-based movement effects (0.0 = all sync, 1.0 = max spread)
     fixture_offset: float = 0.25
+    phase_offset: float = 0.0
+    blend_mode: str = 'replace'
+    blend_group: str = ''
     # Sub-tab enabled/disabled flags (for REFINE tab)
     color_subtab_enabled: bool = False
     effect_subtab_enabled: bool = False
@@ -158,6 +161,9 @@ class EffectParameters:
             position_cycle_hold_time=data.get('position_cycle_hold_time', 4.0),
             position_cycle_speed=data.get('position_cycle_speed', 0),
             fixture_offset=data.get('fixture_offset', 0.25),
+            phase_offset=data.get('phase_offset', 0.0),
+            blend_mode=data.get('blend_mode', 'replace'),
+            blend_group=data.get('blend_group', ''),
             color_subtab_enabled=data.get('color_subtab_enabled', False),
             effect_subtab_enabled=data.get('effect_subtab_enabled', False),
             speed_subtab_enabled=data.get('speed_subtab_enabled', False),
@@ -1394,6 +1400,8 @@ class EffectEngine:
                     self._apply_fade(fixtures, effect, phase)
                 elif effect.effect_type == 'rainbow':
                     self._apply_rainbow(fixtures, effect, phase)
+                elif effect.effect_type.startswith('pixel_show_'):
+                    self._apply_pixel_show(fixtures, effect, phase)
                 elif effect.effect_type == 'pixel_chase':
                     self._apply_pixel_chase(fixtures, effect, phase)
                 elif effect.effect_type == 'pixel_rainbow':
@@ -2308,6 +2316,41 @@ class EffectEngine:
         Only updates if an effect is already running.
         """
         print(f"[update_effect] Called with effect_type='{effect.effect_type}', intensity={effect.intensity}")
+
+        active = next((item for item in list(self._active_effects.values())
+                       if item.effect is self._current_effect), None)
+        if active is not None:
+            previous = active.effect
+            effect.layer_type = previous.layer_type
+            effect.stack_order = previous.stack_order
+            effect.phase_offset = previous.phase_offset
+            effect.blend_mode = previous.blend_mode
+            effect.blend_group = previous.blend_group
+            restart = (effect.effect_type != previous.effect_type
+                       or effect.target_groups != previous.target_groups
+                       or effect.target_fixtures != previous.target_fixtures
+                       or effect.position_cycle_enabled != previous.position_cycle_enabled
+                       or bool(effect.movement_pattern and effect.movement_pattern != 'none')
+                       != bool(previous.movement_pattern and previous.movement_pattern != 'none'))
+            if restart:
+                callback = self._on_effect_state_change
+                self._on_effect_state_change = None
+                try:
+                    self.stop_effect_htp(active.preset_id, skip_blackout=True)
+                    self.start_effect_htp(active.preset_id, effect, fader_level=active.fader_level,
+                                          fade_in_time=active.fade_in_duration,
+                                          fade_out_time=active.fade_out_duration,
+                                          effect_duration=active.effect_duration,
+                                          reverse=active.reverse)
+                finally:
+                    self._on_effect_state_change = callback
+            else:
+                active.effect = effect
+                if active.thread is None or not active.thread.is_alive():
+                    fixtures = self.get_target_fixtures(effect)
+                    self._apply_effect_to_buffer(active, fixtures)
+            self._current_effect = effect
+            return
         
         if not self._running or not self._current_effect:
             # No effect running, just start a new one
@@ -2867,8 +2910,39 @@ class EffectEngine:
         # their live colour output is not clobbered.
         # For pan/tilt channels, send the fixture to its home position instead
         # of zeroing (avoids leaving movers stuck at their last animated pos).
-        if self._active_effects and removed_channels:
-            self._reset_orphaned_channels(removed_buffer)
+        if removed_channels and (self._active_effects or skip_blackout) and not hold:
+            covered = set()
+            for remaining in list(self._active_effects.values()):
+                try:
+                    covered.update(remaining.dmx_buffer.keys())
+                except RuntimeError:
+                    pass
+            orphaned = removed_channels - covered
+            home_fixture_ids = set()
+            for (uni, addr) in orphaned:
+                if self._check_overlay_channel(uni, addr):
+                    continue
+                ch_type = ''
+                buf_val = removed_buffer.get((uni, addr))
+                if buf_val and isinstance(buf_val, tuple) and len(buf_val) >= 2:
+                    ch_type = buf_val[1]
+                if ch_type in ('pan', 'tilt', 'pan_fine', 'tilt_fine'):
+                    # Collect fixture IDs that need homing instead of zeroing
+                    for f in self.project.fixtures:
+                        if f.universe == uni:
+                            mode = f.profile.get_mode(f.mode_name) if f.profile else None
+                            if mode and f.address <= addr < f.address + len(mode.channels):
+                                home_fixture_ids.add(f.id)
+                                break
+                else:
+                    universe = self.artnet.get_universe(uni)
+                    if universe:
+                        universe.set_channel(addr, 0)
+            # Send collected fixtures to their home positions
+            if home_fixture_ids:
+                home_fixtures = [f for f in self.project.fixtures if f.id in home_fixture_ids]
+                if home_fixtures:
+                    self._send_fixtures_home(home_fixtures)
         
         # If no more effects, stop merge loop and optionally blackout
         if not self._active_effects:
@@ -3208,6 +3282,27 @@ class EffectEngine:
                         best_preset_id = preset_id
                 final_value = next((c[0] for c in source if c[3] == best_preset_id), source[0][0])
 
+                if ch_type in ('red', 'green', 'blue', 'white', 'cool_white', 'warm_white', 'amber', 'uv'):
+                    groups = {}
+                    for contribution in source:
+                        ae = self._active_effects.get(contribution[3])
+                        if ae is None:
+                            continue
+                        group_id = ae.effect.blend_group or '__legacy__'
+                        rank = (ae.effect.stack_order, -ae.start_time)
+                        if group_id not in groups or rank < groups[group_id][0]:
+                            groups[group_id] = (rank, ae.start_time, ae.effect.blend_mode, contribution[0])
+                    if any(group[2] in ('max', 'add') for group in groups.values()):
+                        mixed = 0
+                        for _, _, mode, value in sorted(groups.values(), key=lambda group: group[1]):
+                            if mode == 'max':
+                                mixed = max(mixed, value)
+                            elif mode == 'add':
+                                mixed = min(255, mixed + value)
+                            else:
+                                mixed = value
+                        final_value = mixed
+
                 # When a dimmer overlay exists alongside a normal layer,
                 # modulate RGB/white values by the dimmer brightness ratio.
                 # Only pure 'dimmer' layers modulate RGB; 'intensity' layers
@@ -3371,12 +3466,15 @@ class EffectEngine:
                     cycle_duration = 60.0 / (current_bpm * self._global_speed_multiplier)
                 
                 phase_increment = delta_time / cycle_duration
+                if effect.cycle_seconds > 0:
+                    phase_increment = delta_time * self._global_speed_multiplier / effect.cycle_seconds
                 accumulated_phase = (accumulated_phase + phase_increment) % 1.0
                 
                 # Apply reverse if enabled on this effect instance
                 phase = accumulated_phase
                 if active.reverse:
                     phase = 1.0 - phase
+                phase = (phase + effect.phase_offset / 360.0) % 1.0
                 
                 # Handle position cycling if enabled (but NOT if position preview is active)
                 position_cycling = getattr(effect, 'position_cycle_enabled', False)
@@ -3516,6 +3614,8 @@ class EffectEngine:
             self._buffer_strobe(buffer, fixtures, effect, phase, active.start_time)
         elif effect.effect_type == 'rainbow':
             self._buffer_rainbow(buffer, fixtures, effect, phase)
+        elif effect.effect_type.startswith('pixel_show_'):
+            self._buffer_pixel_show(buffer, fixtures, effect, phase)
         elif effect.effect_type == 'pixel_chase':
             self._buffer_pixel_chase(buffer, fixtures, effect, phase)
         elif effect.effect_type == 'pixel_rainbow':
@@ -3528,6 +3628,9 @@ class EffectEngine:
             self._buffer_pixel_rain_drops(buffer, fixtures, effect, phase)
         elif effect.effect_type == 'pixel_sine_wave':
             self._buffer_pixel_sine_wave(buffer, fixtures, effect, phase)
+        elif effect.effect_type.startswith('strobe_') and hasattr(self, f'_apply_{effect.effect_type}'):
+            self._buffer_ensemble_adapter(buffer, fixtures, effect, phase,
+                                          f'_apply_{effect.effect_type}')
         elif effect.effect_type == 'dimmer_fx':
             self._buffer_dimmer_effect(buffer, fixtures, effect, phase, active.start_time)
         elif effect.effect_type in self._GEO_EFFECT_MAP:
@@ -4208,6 +4311,10 @@ class EffectEngine:
         flashes_per_second = strobe_bpm / 60.0
         elapsed = time.time() - start_time
         strobe_phase = (elapsed * flashes_per_second) % 1.0
+        if effect.cycle_seconds > 0:
+            strobe_phase = phase % 1.0
+        elif effect.phase_offset:
+            strobe_phase = (strobe_phase + effect.phase_offset / 360.0) % 1.0
         
         is_on = strobe_phase < 0.5
         raw_intensity = effect.intensity_max if is_on else effect.intensity_min
@@ -4742,6 +4849,61 @@ class EffectEngine:
     # =========================================================================
     # Pixel-Mapped Effect Methods
     # =========================================================================
+
+    def _buffer_pixel_show(self, buffer: dict, fixtures: list, effect: EffectParameters, phase: float):
+        try:
+            from .pixel_show_effects import sample_pixel_show
+        except ImportError:
+            from pixel_show_effects import sample_pixel_show
+        pixels = get_all_pixel_positions(fixtures)
+        strobes = get_all_strobe_positions(fixtures)
+        points = pixels + strobes
+        if not points:
+            return
+        min_x = min(point['canvas_x'] for point in points)
+        min_y = min(point['canvas_y'] for point in points)
+        span_x = max(point['canvas_x'] for point in points) - min_x
+        span_y = max(point['canvas_y'] for point in points) - min_y
+        palette = [hex_to_rgb(color) for color in (effect.color_palette or [effect.color])]
+        scale = max(0.0, min(1.0, effect.intensity / 100.0))
+        low = max(0.0, min(1.0, effect.intensity_min / 100.0))
+        high = max(low, min(1.0, effect.intensity_max / 100.0))
+        if effect.direction in ('backward', 'bottom_up'):
+            phase = 1.0 - phase
+        for index, point in enumerate(pixels):
+            norm_x = (point['canvas_x'] - min_x) / span_x if span_x > 0 else 0.5
+            norm_y = (point['canvas_y'] - min_y) / span_y if span_y > 0 else 0.5
+            brightness, hue = sample_pixel_show(effect.effect_type, norm_x, norm_y, index, phase)
+            brightness = scale * (low + (high - low) * brightness)
+            palette_pos = hue * len(palette)
+            color_index = int(palette_pos) % len(palette)
+            blend = palette_pos % 1.0
+            rgb = tuple(int(left + (right - left) * blend)
+                        for left, right in zip(palette[color_index], palette[(color_index + 1) % len(palette)]))
+            apply_color_to_pixel(buffer, point, *rgb, intensity_scale=brightness,
+                                 white=max(rgb))
+        set_pixel_fixture_master_dimmers(buffer, fixtures)
+        for index, point in enumerate(strobes, start=len(pixels)):
+            norm_x = (point['canvas_x'] - min_x) / span_x if span_x > 0 else 0.5
+            norm_y = (point['canvas_y'] - min_y) / span_y if span_y > 0 else 0.5
+            brightness, _ = sample_pixel_show(effect.effect_type, norm_x, norm_y, index, phase)
+            apply_intensity_to_strobe(buffer, point, int(255 * scale * (low + (high - low) * brightness)))
+
+    def _apply_pixel_show(self, fixtures: list, effect: EffectParameters, phase: float):
+        buffer = {}
+        self._buffer_pixel_show(buffer, fixtures, effect, phase)
+        fader_level = getattr(getattr(self, '_thread_fader_level', None), 'value', None)
+        if fader_level is None:
+            fader_level = getattr(self, '_fader_level', 1.0)
+        fader_level = max(0.0, min(1.0, fader_level))
+        for (universe, address), (value, _) in buffer.items():
+            if not self._check_overlay_channel(universe, address):
+                channel_type = buffer[(universe, address)][1]
+                if channel_type in ('red', 'green', 'blue', 'white', 'dimmer', 'intensity', 'strobe'):
+                    value = int(value * fader_level)
+                uni_obj = self.artnet.get_universe(universe)
+                if uni_obj is not None:
+                    uni_obj.set_channel(address, value)
 
     def _buffer_pixel_chase(self, buffer: dict, fixtures: list, effect: EffectParameters, phase: float):
         """
@@ -5844,6 +6006,8 @@ class EffectEngine:
                 self._apply_fade(active_fixtures, effect, elapsed)
             elif effect.effect_type == 'rainbow':
                 self._apply_rainbow(active_fixtures, effect, phase)
+            elif effect.effect_type.startswith('pixel_show_'):
+                self._apply_pixel_show(active_fixtures, effect, phase)
             elif effect.effect_type == 'pixel_chase':
                 self._apply_pixel_chase(active_fixtures, effect, phase)
             elif effect.effect_type == 'pixel_rainbow':
@@ -7351,6 +7515,10 @@ class EffectEngine:
         """Apply intensity directly to a strobe channel via Art-Net."""
         fixture = strobe_info.get('fixture')
         if not fixture:
+            return
+        capture = getattr(self, '_buffer_capture_tls', None)
+        if capture is not None and getattr(capture, 'active', False):
+            apply_intensity_to_strobe(capture.buffer, strobe_info, intensity)
             return
         
         uni_obj = self.artnet.get_universe(fixture.universe)

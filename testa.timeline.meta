@@ -1,0 +1,5030 @@
+{
+  "audio_file": null,
+  "video_file": null,
+  "media_type": "audio",
+  "video_output_monitor": 1,
+  "video_fullscreen_on_play": true,
+  "timestamp": "2026-02-02 21:07:53",
+  "events_count": 0,
+  "session_names": {},
+  "markers": [],
+  "midi_markers": [],
+  "osc_markers": [],
+  "tts_markers": [],
+  "lighting_effects": [
+    {
+      "t": 1.6342412451361867,
+      "duration": 1.6342412451361867,
+      "preset_id": "4abb5b17-535a-4b24-b1c7-ccf30121f257",
+      "name": "Falling Star New",
+      "color": "#ffffff",
+      "effect_data": {
+        "id": "4abb5b17-535a-4b24-b1c7-ccf30121f257",
+        "name": "Falling Star New",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ffffff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "strobe_build",
+        "speed_bpm": 40,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 237,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      "end_behavior": "blackout"
+    }
+  ],
+  "lighting_file_path": "C:/app/ClubMateo.lighting",
+  "lighting_project_data": {
+    "name": "ClubMateo",
+    "universe_count": 3,
+    "fixtures": [
+      {
+        "id": "a493cff7-525a-47cb-9419-e7ef94405bc4",
+        "profile_id": "ClubMateo:LED Bars (Pixel Mode 53 Channels)",
+        "mode_name": "53ch",
+        "universe": 1,
+        "address": 275,
+        "label": "LED Bar 2",
+        "location_x": 0.280630814417522,
+        "location_y": 0.3835180136356094,
+        "visual_width": 0.24232782000840378,
+        "visual_height": 0.024360535931790498
+      },
+      {
+        "id": "193428ff-b23c-471d-9226-061d9f52a96d",
+        "profile_id": "ClubMateo:Movable Wash Light",
+        "mode_name": "16ch",
+        "universe": 1,
+        "address": 1,
+        "label": "Movable Wash Light 1",
+        "location_x": 0.7402038862277829,
+        "location_y": 0.22711796285402555,
+        "home_pan": 128,
+        "home_tilt": 165
+      },
+      {
+        "id": "c8268435-a8e8-4372-bfb9-8b0a81bb0295",
+        "profile_id": "ClubMateo:Movable Wash Light",
+        "mode_name": "16ch",
+        "universe": 1,
+        "address": 17,
+        "label": "Movable Wash Light 2",
+        "location_x": 0.2737262021220982,
+        "location_y": 0.22392918734382147,
+        "home_pan": 128,
+        "home_tilt": 165
+      },
+      {
+        "id": "b5c5ba81-bbca-421e-99d2-a5543fa1ceea",
+        "profile_id": "ClubMateo:JW Webs",
+        "mode_name": "23ch",
+        "universe": 1,
+        "address": 400,
+        "label": "JW Web 1",
+        "location_x": 0.6942356101733511,
+        "location_y": 0.9112167139511572,
+        "home_pan": 128,
+        "home_tilt": 128
+      },
+      {
+        "id": "78b196b0-c139-4f3a-89db-d32ee27109fd",
+        "profile_id": "ClubMateo:JW Webs",
+        "mode_name": "23ch",
+        "universe": 1,
+        "address": 426,
+        "label": "JW Web 1 (copy)",
+        "location_x": 0.8182177839242125,
+        "location_y": 0.5858023017368565,
+        "home_pan": 128,
+        "home_tilt": 128
+      },
+      {
+        "id": "426d3c08-2c74-4c2b-8ee4-45f4fbd0fc34",
+        "profile_id": "ClubMateo:Strobe (CH 125 Pixel Support)",
+        "mode_name": "144ch",
+        "universe": 2,
+        "address": 1,
+        "label": "U2 Strobe 1",
+        "location_x": 0.04799687035459542,
+        "location_y": 0.09015989712676914,
+        "visual_width": 0.038661135441868985,
+        "visual_height": 0.11901770316404453
+      },
+      {
+        "id": "ddacd8f7-3366-49f6-853c-e043bf66f0db",
+        "profile_id": "ClubMateo:Strobe (CH 125 Pixel Support)",
+        "mode_name": "144ch",
+        "universe": 2,
+        "address": 153,
+        "label": "U2 Strobe 2",
+        "location_x": 0.04918293552133212,
+        "location_y": 0.26084215097716834,
+        "visual_width": 0.038661135441868985,
+        "visual_height": 0.11901770316404453
+      },
+      {
+        "id": "336265c3-2e5a-43cc-9253-e1245592e493",
+        "profile_id": "ClubMateo:Strobe (CH 125 Pixel Support)",
+        "mode_name": "144ch",
+        "universe": 2,
+        "address": 305,
+        "label": "U2 Strobe 3",
+        "location_x": 0.045574767017912694,
+        "location_y": 0.41710864870708086,
+        "visual_width": 0.038661135441868985,
+        "visual_height": 0.11901770316404453
+      },
+      {
+        "id": "4530b5df-c23a-4fb3-9722-7ca3490b9fd6",
+        "profile_id": "ClubMateo:Strobe (CH 125 Pixel Support)",
+        "mode_name": "144ch",
+        "universe": 3,
+        "address": 1,
+        "label": "U3 Strobe 4",
+        "location_x": 0.9600076155666641,
+        "location_y": 0.08836466959289271,
+        "visual_width": 0.038661135441868985,
+        "visual_height": 0.11901770316404453
+      },
+      {
+        "id": "be216ab9-0b53-4361-801a-8aff42407aea",
+        "profile_id": "ClubMateo:Strobe (CH 125 Pixel Support)",
+        "mode_name": "144ch",
+        "universe": 3,
+        "address": 153,
+        "label": "U3 Strobe 5",
+        "location_x": 0.9582035313149544,
+        "location_y": 0.25114227139488465,
+        "visual_width": 0.038661135441868985,
+        "visual_height": 0.11901770316404453
+      },
+      {
+        "id": "f7e3a735-b9e1-4ea2-8522-e18265408ca7",
+        "profile_id": "ClubMateo:Spots",
+        "mode_name": "12ch",
+        "universe": 1,
+        "address": 200,
+        "label": "Spot 1",
+        "location_x": 0.3856274250592443,
+        "location_y": 0.22692056176133268,
+        "home_pan": 128,
+        "home_tilt": 128
+      },
+      {
+        "id": "b838c386-1d64-451b-afcb-2b22d138b65b",
+        "profile_id": "ClubMateo:Spots",
+        "mode_name": "12ch",
+        "universe": 1,
+        "address": 226,
+        "label": "Spot 2",
+        "location_x": 0.1810629878077671,
+        "location_y": 0.21955372046591917,
+        "home_pan": 128,
+        "home_tilt": 128
+      },
+      {
+        "id": "d8938fa7-d126-4827-a6df-b5ccbda7b10b",
+        "profile_id": "ClubMateo:Spots",
+        "mode_name": "12ch",
+        "universe": 1,
+        "address": 239,
+        "label": "Spot 3",
+        "location_x": 0.8269748699082563,
+        "location_y": 0.22856657011348694,
+        "home_pan": 128,
+        "home_tilt": 128
+      },
+      {
+        "id": "2fa49dc7-8bef-4eb5-b641-7cc91de2386c",
+        "profile_id": "ClubMateo:Spots",
+        "mode_name": "12ch",
+        "universe": 1,
+        "address": 213,
+        "label": "Spot 4",
+        "location_x": 0.6393738772577999,
+        "location_y": 0.22379563429215008,
+        "home_pan": 128,
+        "home_tilt": 128
+      },
+      {
+        "id": "7dd203ed-67ef-4841-b553-2060a1723164",
+        "profile_id": "ClubMateo:Strobe Flashers (Pixel Mapable)",
+        "mode_name": "8ch",
+        "universe": 2,
+        "address": 449,
+        "label": "Strobe Flasher 3",
+        "location_x": 0.08075440992625253,
+        "location_y": 0.4184108695214968,
+        "visual_width": 0.010568031704095112,
+        "visual_height": 0.12597958806582496
+      },
+      {
+        "id": "5faf4f9e-682c-4585-a790-9e6c81329bf4",
+        "profile_id": "ClubMateo:Strobe Flashers (Pixel Mapable)",
+        "mode_name": "8ch",
+        "universe": 2,
+        "address": 145,
+        "label": "Strobe Flasher 1",
+        "location_x": 0.08078864460449392,
+        "location_y": 0.10078173808068067,
+        "visual_width": 0.006717044500419815,
+        "visual_height": 0.1164132615352127
+      },
+      {
+        "id": "1acc679d-3f5a-4f23-9a85-051adecb821a",
+        "profile_id": "ClubMateo:Strobe Flashers (Pixel Mapable)",
+        "mode_name": "8ch",
+        "universe": 2,
+        "address": 297,
+        "label": "Strobe Flasher 2",
+        "location_x": 0.08075440992625253,
+        "location_y": 0.26214437179158434,
+        "visual_width": 0.006717044500419815,
+        "visual_height": 0.1164132615352127
+      },
+      {
+        "id": "44255c42-b7ed-47d8-816e-0528b73482f5",
+        "profile_id": "ClubMateo:LED Bars (Pixel Mode 53 Channels)",
+        "mode_name": "53ch",
+        "universe": 1,
+        "address": 328,
+        "label": "LED Bar 3",
+        "location_x": 0.7295780898432866,
+        "location_y": 0.39438656098063746,
+        "visual_width": 0.24232782000840378,
+        "visual_height": 0.024360535931790498
+      },
+      {
+        "id": "d46cee1f-ab3f-43b2-acf8-1914afcb23d2",
+        "profile_id": "ClubMateo:Strobe (CH 125 Pixel Support)",
+        "mode_name": "144ch",
+        "universe": 3,
+        "address": 305,
+        "label": "U2 Strobe 6",
+        "location_x": 0.9600076155666638,
+        "location_y": 0.41391987319687673,
+        "visual_width": 0.038661135441868985,
+        "visual_height": 0.11901770316404453
+      },
+      {
+        "id": "4e81f84a-d38e-4fe8-9cde-4c0915004299",
+        "profile_id": "ClubMateo:LED Bars (Pixel Mode 53 Channels)",
+        "mode_name": "53ch",
+        "universe": 1,
+        "address": 33,
+        "label": "LED Bar 4",
+        "location_x": 0.7301562481973944,
+        "location_y": 0.05690972032929233,
+        "visual_width": 0.24232782000840378
+      },
+      {
+        "id": "d7a40abe-4e2e-442d-921e-b015d06f77fa",
+        "profile_id": "ClubMateo:LED Bars (Pixel Mode 53 Channels)",
+        "mode_name": "53ch",
+        "universe": 1,
+        "address": 86,
+        "label": "LED Bar 1",
+        "location_x": 0.27358742641042805,
+        "location_y": 0.05333826065533384,
+        "visual_width": 0.24232782000840378,
+        "visual_height": 0.024360535931790498
+      },
+      {
+        "id": "64a4666c-a027-48e3-a3e0-ddb19a41aff5",
+        "profile_id": "ClubMateo:Strobe Flashers (Pixel Mapable)",
+        "mode_name": "8ch",
+        "universe": 3,
+        "address": 145,
+        "label": "Strobe Flasher 4",
+        "location_x": 0.9225802052974312,
+        "location_y": 0.09270356787221382,
+        "visual_width": 0.006717044500419815,
+        "visual_height": 0.1164132615352127
+      },
+      {
+        "id": "86c78ddf-d932-4b8d-8d29-a89219761482",
+        "profile_id": "ClubMateo:Strobe Flashers (Pixel Mapable)",
+        "mode_name": "8ch",
+        "universe": 3,
+        "address": 297,
+        "label": "Strobe Flasher 5",
+        "location_x": 0.921835895937512,
+        "location_y": 0.2539172302778933,
+        "visual_width": 0.006717044500419815,
+        "visual_height": 0.1164132615352127
+      },
+      {
+        "id": "bfaedd70-9ab0-409f-bdfe-e34078066a31",
+        "profile_id": "ClubMateo:Strobe Flashers (Pixel Mapable)",
+        "mode_name": "8ch",
+        "universe": 3,
+        "address": 449,
+        "label": "Strobe Flasher 6",
+        "location_x": 0.924068824017269,
+        "location_y": 0.4137761560247015,
+        "visual_width": 0.006717044500419815,
+        "visual_height": 0.1164132615352127
+      }
+    ],
+    "groups": [
+      {
+        "id": "8c572a3a-b17b-45fa-afc3-bca9c08feb0b",
+        "name": "All Strobe",
+        "fixture_ids": [
+          "426d3c08-2c74-4c2b-8ee4-45f4fbd0fc34",
+          "ddacd8f7-3366-49f6-853c-e043bf66f0db",
+          "336265c3-2e5a-43cc-9253-e1245592e493",
+          "4530b5df-c23a-4fb3-9722-7ca3490b9fd6",
+          "be216ab9-0b53-4361-801a-8aff42407aea",
+          "d46cee1f-ab3f-43b2-acf8-1914afcb23d2"
+        ],
+        "color": "#f39c12"
+      },
+      {
+        "id": "fb487952-a3fb-4a29-bbfb-a2bd14271fa1",
+        "name": "All Moving Head",
+        "fixture_ids": [
+          "193428ff-b23c-471d-9226-061d9f52a96d",
+          "c8268435-a8e8-4372-bfb9-8b0a81bb0295",
+          "f7e3a735-b9e1-4ea2-8522-e18265408ca7",
+          "b838c386-1d64-451b-afcb-2b22d138b65b",
+          "d8938fa7-d126-4827-a6df-b5ccbda7b10b",
+          "2fa49dc7-8bef-4eb5-b641-7cc91de2386c"
+        ],
+        "color": "#e74c3c"
+      },
+      {
+        "id": "c1c2e629-4480-472b-afc5-0c36a9711898",
+        "name": "All Bar/Strip",
+        "fixture_ids": [
+          "4e81f84a-d38e-4fe8-9cde-4c0915004299",
+          "d7a40abe-4e2e-442d-921e-b015d06f77fa",
+          "a493cff7-525a-47cb-9419-e7ef94405bc4",
+          "44255c42-b7ed-47d8-816e-0528b73482f5"
+        ],
+        "color": "#c97a50"
+      },
+      {
+        "id": "ab381fec-21b6-4b2c-9920-9a70699d8b7d",
+        "name": "Moving Washers",
+        "fixture_ids": [
+          "193428ff-b23c-471d-9226-061d9f52a96d",
+          "c8268435-a8e8-4372-bfb9-8b0a81bb0295"
+        ],
+        "color": "#c97a50"
+      },
+      {
+        "id": "f6f041dc-4119-45ba-8423-1648aeda405e",
+        "name": "All Spots",
+        "fixture_ids": [
+          "f7e3a735-b9e1-4ea2-8522-e18265408ca7",
+          "b838c386-1d64-451b-afcb-2b22d138b65b",
+          "d8938fa7-d126-4827-a6df-b5ccbda7b10b",
+          "2fa49dc7-8bef-4eb5-b641-7cc91de2386c"
+        ],
+        "color": "#c97a50"
+      },
+      {
+        "id": "75f7be55-1d2f-4673-b53a-58dc9ce09039",
+        "name": "JW Webs",
+        "fixture_ids": [
+          "b5c5ba81-bbca-421e-99d2-a5543fa1ceea",
+          "78b196b0-c139-4f3a-89db-d32ee27109fd"
+        ],
+        "color": "#c97a50"
+      },
+      {
+        "id": "ca329099-1ace-47e9-a70b-d62d191dbb91",
+        "name": "All Pixels",
+        "fixture_ids": [
+          "a493cff7-525a-47cb-9419-e7ef94405bc4",
+          "426d3c08-2c74-4c2b-8ee4-45f4fbd0fc34",
+          "ddacd8f7-3366-49f6-853c-e043bf66f0db",
+          "336265c3-2e5a-43cc-9253-e1245592e493",
+          "4530b5df-c23a-4fb3-9722-7ca3490b9fd6",
+          "be216ab9-0b53-4361-801a-8aff42407aea",
+          "44255c42-b7ed-47d8-816e-0528b73482f5",
+          "d46cee1f-ab3f-43b2-acf8-1914afcb23d2",
+          "4e81f84a-d38e-4fe8-9cde-4c0915004299",
+          "d7a40abe-4e2e-442d-921e-b015d06f77fa"
+        ],
+        "color": "#c97a50"
+      },
+      {
+        "id": "4953da3a-452a-47b1-a7be-2689c3e98334",
+        "name": "All Other",
+        "fixture_ids": [
+          "a493cff7-525a-47cb-9419-e7ef94405bc4",
+          "193428ff-b23c-471d-9226-061d9f52a96d",
+          "c8268435-a8e8-4372-bfb9-8b0a81bb0295",
+          "b5c5ba81-bbca-421e-99d2-a5543fa1ceea",
+          "78b196b0-c139-4f3a-89db-d32ee27109fd",
+          "426d3c08-2c74-4c2b-8ee4-45f4fbd0fc34",
+          "ddacd8f7-3366-49f6-853c-e043bf66f0db",
+          "336265c3-2e5a-43cc-9253-e1245592e493",
+          "4530b5df-c23a-4fb3-9722-7ca3490b9fd6",
+          "be216ab9-0b53-4361-801a-8aff42407aea",
+          "f7e3a735-b9e1-4ea2-8522-e18265408ca7",
+          "b838c386-1d64-451b-afcb-2b22d138b65b",
+          "d8938fa7-d126-4827-a6df-b5ccbda7b10b",
+          "2fa49dc7-8bef-4eb5-b641-7cc91de2386c",
+          "7dd203ed-67ef-4841-b553-2060a1723164",
+          "5faf4f9e-682c-4585-a790-9e6c81329bf4",
+          "1acc679d-3f5a-4f23-9a85-051adecb821a",
+          "44255c42-b7ed-47d8-816e-0528b73482f5",
+          "d46cee1f-ab3f-43b2-acf8-1914afcb23d2",
+          "4e81f84a-d38e-4fe8-9cde-4c0915004299",
+          "d7a40abe-4e2e-442d-921e-b015d06f77fa",
+          "64a4666c-a027-48e3-a3e0-ddb19a41aff5",
+          "86c78ddf-d932-4b8d-8d29-a89219761482",
+          "bfaedd70-9ab0-409f-bdfe-e34078066a31"
+        ],
+        "color": "#c97a50"
+      },
+      {
+        "id": "strobe-flashers",
+        "name": "Strobe Flashers",
+        "fixture_ids": [
+          "7dd203ed-67ef-4841-b553-2060a1723164",
+          "5faf4f9e-682c-4585-a790-9e6c81329bf4",
+          "1acc679d-3f5a-4f23-9a85-051adecb821a",
+          "64a4666c-a027-48e3-a3e0-ddb19a41aff5",
+          "86c78ddf-d932-4b8d-8d29-a89219761482",
+          "bfaedd70-9ab0-409f-bdfe-e34078066a31"
+        ],
+        "color": "#0078d4"
+      }
+    ],
+    "presets": [
+      {
+        "id": "e67104b0-1aa9-486e-8e80-320173fc99df",
+        "name": "Movement Posistions",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ffbf00",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "static",
+        "speed_bpm": 14,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.58,
+        "position_cycle_enabled": true,
+        "position_cycle_presets": [
+          "cf43ae1c-fc36-4b79-b404-f166ace06837",
+          "6ab0b072-d30f-44f7-9e6c-436ada5df2c0"
+        ],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "fff2edbb-a010-43f8-ac0d-5e7286fc57ee",
+        "name": "Rainbow Wave",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#8000ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 5,
+        "intensity_max": 100,
+        "effect_type": "chase",
+        "speed_bpm": 80,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#8000ff",
+          "#ff8000"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "7224e9f0-a8eb-46c0-add3-62a7e36ab68a",
+        "name": "Lava",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ff4400",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 30,
+        "intensity_max": 100,
+        "effect_type": "pulse",
+        "speed_bpm": 35,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "bfe745a5-3415-40e6-9384-e84ed8d1bb3d",
+        "name": "Blue Heart Beat",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#0000ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 25,
+        "intensity_max": 100,
+        "effect_type": "pulse",
+        "speed_bpm": 50,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "7e2e82fa-6a68-429b-b3cc-77e965ee5224",
+        "name": "Rave Pink",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ff00ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 5,
+        "intensity_max": 100,
+        "effect_type": "pixel_chase",
+        "speed_bpm": 100,
+        "direction": "random",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#ff00ff"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 198,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "34ceaf18-39f4-4337-bf93-ec30018e05fc",
+        "name": "Club Mateo Wave",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#4488ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "pulse",
+        "speed_bpm": 15,
+        "direction": "random",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#4488ff",
+          "#44ff88",
+          "#8844ff"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "35b5198a-7265-415a-8c6c-d7cd7bacd570",
+        "name": "Blue and Pink Sparkle",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ff00ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "chase",
+        "speed_bpm": 120,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#ff00ff",
+          "#00007f"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "7c189f06-053e-4be5-bbe5-8e7b129e18f5",
+        "name": "Toy Story",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#00bcd4",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 50,
+        "intensity_max": 100,
+        "effect_type": "movement",
+        "speed_bpm": 10,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 12.0,
+        "movement_pattern": "circle",
+        "rainbow_colors": true,
+        "pan_min": 50,
+        "pan_max": 205,
+        "tilt_min": 60,
+        "tilt_max": 195,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#ff0000",
+          "#ff8000",
+          "#ffff00",
+          "#00ff00",
+          "#00ffff",
+          "#0000ff",
+          "#ff00ff"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "ccf5e60a-19bc-44d9-b8f3-19b4e2d9ae7a",
+        "name": "Bue Wave",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#00bcd4",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 50,
+        "intensity_max": 100,
+        "effect_type": "movement",
+        "speed_bpm": 10,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 8,
+        "movement_pattern": "sweep",
+        "rainbow_colors": false,
+        "pan_min": 110,
+        "pan_max": 145,
+        "tilt_min": 60,
+        "tilt_max": 195,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.68,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "61bb6195-a634-4e12-80f5-67592704a4be",
+        "name": "Red Pulse",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ff0000",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 20,
+        "intensity_max": 100,
+        "effect_type": "pulse",
+        "speed_bpm": 30,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "d440a9f0-2c23-41ca-90f4-5000ba4cbcf8",
+        "name": "Stobe",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ffffff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "strobe",
+        "speed_bpm": 172,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 20,
+        "tilt_max": 235,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "99824ff3-f8a9-4ecc-90a5-d0aa1b23c780",
+        "name": "Pixels - Matrix",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#00ff00",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "geo_matrix",
+        "speed_bpm": 80,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "78c01118-ac69-4ead-b30d-87a69d841b22",
+        "name": "Glitter",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ffc864",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "geo_lanterns",
+        "speed_bpm": 6,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "210ce263-9cee-4de9-9276-6f481a278e4b",
+        "name": "Wave Pool",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#0077b6",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "ensemble_wave_pool",
+        "speed_bpm": 10,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "03d79876-bce8-499e-9231-51cf810e931a",
+        "name": "Blue Test Patern",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#0000ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "geo_hscan",
+        "speed_bpm": 10,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "ee9c0059-6147-4bec-b520-765ad588c488",
+        "name": "Blue Swipe",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#0000ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "chase",
+        "speed_bpm": 100,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "2a82828c-3396-4d94-86c2-3191cf8bfdbc",
+        "name": "pink",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#e91e63",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "static",
+        "speed_bpm": 120,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "51ed5043-a0d7-49ab-85a3-141e3d2711c0",
+        "name": "slow",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#00bcd4",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 50,
+        "intensity_max": 100,
+        "effect_type": "movement",
+        "speed_bpm": 10,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0,
+        "movement_pattern": "nod",
+        "rainbow_colors": true,
+        "pan_min": 120,
+        "pan_max": 135,
+        "tilt_min": 60,
+        "tilt_max": 200,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#ffff00",
+          "#ffcc00",
+          "#ff9900",
+          "#ff6600",
+          "#ff3300",
+          "#ff0000"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "68bb2c23-23fa-4c85-bed4-0668df19a283",
+        "name": "fast",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#00bcd4",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 50,
+        "intensity_max": 100,
+        "effect_type": "movement",
+        "speed_bpm": 10,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0,
+        "movement_pattern": "nod",
+        "rainbow_colors": true,
+        "pan_min": 120,
+        "pan_max": 135,
+        "tilt_min": 60,
+        "tilt_max": 200,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#ffff00",
+          "#ffcc00",
+          "#ff9900",
+          "#ff6600",
+          "#ff3300",
+          "#ff0000"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 328,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "424b04aa-7a9d-4665-9c86-b49c85a7ace9",
+        "name": "Frozen",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#4488ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 100,
+        "intensity_max": 100,
+        "effect_type": "static",
+        "speed_bpm": 10,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 24.0,
+        "movement_pattern": "figure8",
+        "rainbow_colors": true,
+        "pan_min": 20,
+        "pan_max": 235,
+        "tilt_min": 40,
+        "tilt_max": 200,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#4488ff",
+          "#44ff88",
+          "#8844ff"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "64fb553c-98c7-4484-a82e-cea8a0c03d23",
+        "name": "Spots Left Right",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#4488ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 100,
+        "intensity_max": 100,
+        "effect_type": "static",
+        "speed_bpm": 80,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0,
+        "movement_pattern": "sweep",
+        "rainbow_colors": true,
+        "pan_min": 10,
+        "pan_max": 245,
+        "tilt_min": 100,
+        "tilt_max": 140,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#00ff00"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": true,
+        "position_cycle_presets": [
+          "1d356cf9-54ad-4631-accb-71f29efa592c",
+          "8d4c68d3-561c-434b-8e51-03ac43c34d7a"
+        ],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 225,
+        "master_speed": 100,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "003874e6-b012-4e5c-93f1-1250166aa905",
+        "name": "Check Wave Red",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ff0000",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "chase",
+        "speed_bpm": 100,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#ff0000"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 193,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": true,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": true,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "2c68707d-a5a9-4256-b048-b6f67ccc3de9",
+        "name": "Purple Swipe Right",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#8000ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "chase",
+        "speed_bpm": 80,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 65,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "d9da7260-1494-4343-9e92-0f7c69199198",
+        "name": "Africa",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "All Pixels"
+        ],
+        "target_fixtures": [],
+        "color": "#ffd700",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 30,
+        "intensity_max": 100,
+        "effect_type": "chase",
+        "speed_bpm": 80,
+        "direction": "random",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 237,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "ffc04ed3-2770-4148-9728-2a3c7b483ac8",
+        "name": "Slow Purple Roation",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ff00ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 5,
+        "intensity_max": 100,
+        "effect_type": "movement",
+        "speed_bpm": 80,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "sweep",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 25,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "1a9bd395-bd7c-4138-aacc-24bbddfe3f30",
+        "name": "Green Swipe",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#00ff00",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 5,
+        "intensity_max": 100,
+        "effect_type": "chase",
+        "speed_bpm": 80,
+        "direction": "alternate",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 188,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "fcca204a-2fd4-4b1b-be92-b0d052872800",
+        "name": "Pride",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ff00ff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "pixel_chase",
+        "speed_bpm": 80,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": true,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [
+          "#ff0000",
+          "#ff00ff",
+          "#00ffff",
+          "#ffff00",
+          "#00ff00",
+          "#ff8000"
+        ],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 31,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "48761d3d-d6ee-4dfd-bca1-b6b9a02e0c95",
+        "name": "Slow Bue",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#00bcd4",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 50,
+        "intensity_max": 100,
+        "effect_type": "movement",
+        "speed_bpm": 120,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 8,
+        "movement_pattern": "circle",
+        "rainbow_colors": false,
+        "pan_min": 50,
+        "pan_max": 205,
+        "tilt_min": 60,
+        "tilt_max": 195,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 10,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "ed31890b-ccc7-4da7-905f-8a128873779f",
+        "name": "Shimmer White",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ffffff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "geo_sparkle",
+        "speed_bpm": 120,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 51,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      },
+      {
+        "id": "4abb5b17-535a-4b24-b1c7-ccf30121f257",
+        "name": "Falling Star New",
+        "description": "Created from Refine tab",
+        "category": "General",
+        "target_groups": [
+          "all"
+        ],
+        "target_fixtures": [],
+        "color": "#ffffff",
+        "color_name": "white",
+        "intensity": 100,
+        "intensity_min": 0,
+        "intensity_max": 100,
+        "effect_type": "strobe_build",
+        "speed_bpm": 40,
+        "direction": "forward",
+        "transition": "instant",
+        "transition_time": 0.0,
+        "cycle_seconds": 0.0,
+        "movement_pattern": "none",
+        "rainbow_colors": false,
+        "pan_min": 0,
+        "pan_max": 255,
+        "tilt_min": 64,
+        "tilt_max": 192,
+        "macro_value": 0,
+        "color_wheel_value": -1,
+        "gobo_value": 0,
+        "effect_channel_value": -1,
+        "position_preset": "",
+        "color_palette": [],
+        "fixture_offset": 0.25,
+        "position_cycle_enabled": false,
+        "position_cycle_presets": [],
+        "position_cycle_hold_time": 4.0,
+        "position_cycle_speed": 128,
+        "master_speed": 237,
+        "color_subtab_enabled": false,
+        "effect_subtab_enabled": false,
+        "speed_subtab_enabled": false,
+        "strobe_subtab_enabled": false,
+        "movement_subtab_enabled": false,
+        "patterns_subtab_enabled": false,
+        "position_subtab_enabled": false,
+        "gobo_subtab_enabled": false,
+        "intensity_subtab_enabled": false,
+        "target_subtab_enabled": false
+      }
+    ],
+    "position_presets": [
+      {
+        "id": "4a3d3281-4069-452a-8980-6d335f409c8b",
+        "name": "Floor Centered",
+        "description": "",
+        "fixture_positions": {
+          "f7e3a735-b9e1-4ea2-8522-e18265408ca7": {
+            "pan": 128,
+            "tilt": 128
+          },
+          "b838c386-1d64-451b-afcb-2b22d138b65b": {
+            "pan": 128,
+            "tilt": 128
+          },
+          "d8938fa7-d126-4827-a6df-b5ccbda7b10b": {
+            "pan": 128,
+            "tilt": 128
+          },
+          "2fa49dc7-8bef-4eb5-b641-7cc91de2386c": {
+            "pan": 128,
+            "tilt": 128
+          }
+        },
+        "aliases": []
+      },
+      {
+        "id": "cf43ae1c-fc36-4b79-b404-f166ace06837",
+        "name": "Wall",
+        "description": "",
+        "fixture_positions": {
+          "193428ff-b23c-471d-9226-061d9f52a96d": {
+            "pan": 146,
+            "tilt": 234
+          },
+          "c8268435-a8e8-4372-bfb9-8b0a81bb0295": {
+            "pan": 123,
+            "tilt": 217
+          }
+        },
+        "aliases": []
+      },
+      {
+        "id": "6ab0b072-d30f-44f7-9e6c-436ada5df2c0",
+        "name": "Club Mateo",
+        "description": "",
+        "fixture_positions": {
+          "0ca7677e-9241-4b98-a57a-3f042221c64f": {
+            "pan": 143,
+            "tilt": 253
+          },
+          "5c7ce02f-a3c3-437a-a849-bb1f2d8b959e": {
+            "pan": 137,
+            "tilt": 255
+          },
+          "ff02a1a0-9f07-44e3-9782-788cfd650613": {
+            "pan": 152,
+            "tilt": 255
+          },
+          "35b3c289-535e-4aaa-8c89-15cdce608311": {
+            "pan": 148,
+            "tilt": 255
+          }
+        },
+        "aliases": []
+      },
+      {
+        "id": "d6904dc9-38b5-4b47-ac8c-a563c9cf754a",
+        "name": "Moveable Washer - Dance Floor",
+        "description": "",
+        "fixture_positions": {
+          "193428ff-b23c-471d-9226-061d9f52a96d": {
+            "pan": 128,
+            "tilt": 165
+          },
+          "c8268435-a8e8-4372-bfb9-8b0a81bb0295": {
+            "pan": 128,
+            "tilt": 165
+          }
+        },
+        "aliases": []
+      },
+      {
+        "id": "b761b9f4-2a02-445e-ad3c-8d5552c4e9f7",
+        "name": "Home - JW Web",
+        "description": "",
+        "fixture_positions": {
+          "b5c5ba81-bbca-421e-99d2-a5543fa1ceea": {
+            "pan": 128,
+            "tilt": 128
+          },
+          "78b196b0-c139-4f3a-89db-d32ee27109fd": {
+            "pan": 128,
+            "tilt": 128
+          }
+        },
+        "aliases": []
+      },
+      {
+        "id": "1d356cf9-54ad-4631-accb-71f29efa592c",
+        "name": "Far Dance Floor",
+        "description": "",
+        "fixture_positions": {
+          "f7e3a735-b9e1-4ea2-8522-e18265408ca7": {
+            "pan": 128,
+            "tilt": 199
+          },
+          "b838c386-1d64-451b-afcb-2b22d138b65b": {
+            "pan": 128,
+            "tilt": 210
+          },
+          "d8938fa7-d126-4827-a6df-b5ccbda7b10b": {
+            "pan": 128,
+            "tilt": 196
+          },
+          "2fa49dc7-8bef-4eb5-b641-7cc91de2386c": {
+            "pan": 128,
+            "tilt": 193
+          }
+        },
+        "aliases": [],
+        "move_speed": 200
+      },
+      {
+        "id": "8d4c68d3-561c-434b-8e51-03ac43c34d7a",
+        "name": "Dance Floor Left",
+        "description": "",
+        "fixture_positions": {
+          "f7e3a735-b9e1-4ea2-8522-e18265408ca7": {
+            "pan": 146,
+            "tilt": 207
+          },
+          "b838c386-1d64-451b-afcb-2b22d138b65b": {
+            "pan": 132,
+            "tilt": 213
+          },
+          "d8938fa7-d126-4827-a6df-b5ccbda7b10b": {
+            "pan": 149,
+            "tilt": 227
+          },
+          "2fa49dc7-8bef-4eb5-b641-7cc91de2386c": {
+            "pan": 149,
+            "tilt": 219
+          }
+        },
+        "aliases": [],
+        "move_speed": 200
+      }
+    ],
+    "color_palettes": [],
+    "profiles": {
+      "ClubMateo:LED Bars (Pixel Mode 53 Channels)": {
+        "manufacturer": "ClubMateo",
+        "name": "LED Bars (Pixel Mode 53 Channels)",
+        "category": "Pixels",
+        "modes": [
+          {
+            "name": "53ch",
+            "channels": [
+              {
+                "name": "Dimmer",
+                "type": "dimmer",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 1 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 1 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 1 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 2 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 2 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 2 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 3 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 3 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 3 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 4 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 4 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 4 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 5 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 5 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 5 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 6 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 6 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 6 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 7 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 7 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 7 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 8 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 8 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Bottom Pixel 8 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 1 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 1 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 1 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 2 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 2 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 2 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 3 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 3 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 3 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 4 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 4 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 4 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 5 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 5 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 5 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 6 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 6 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 6 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 7 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 7 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 7 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 8 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Top Pixel 8 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 8 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Effect",
+                "type": "effect",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "No Idea",
+                "type": "generic",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Effect Speed",
+                "type": "speed",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              }
+            ]
+          }
+        ],
+        "ofl_key": null,
+        "is_custom": true,
+        "is_pixel_fixture": true,
+        "pixel_rows": 2,
+        "pixel_columns": 8,
+        "channels_per_pixel": 3,
+        "pixel_channel_offset": 1,
+        "pixel_channel_table": [
+          {
+            "row": 2,
+            "col": 8,
+            "pixel_num": 1,
+            "red": 1,
+            "green": 2,
+            "blue": 3
+          },
+          {
+            "row": 2,
+            "col": 7,
+            "pixel_num": 2,
+            "red": 4,
+            "green": 5,
+            "blue": 6
+          },
+          {
+            "row": 2,
+            "col": 6,
+            "pixel_num": 3,
+            "red": 7,
+            "green": 8,
+            "blue": 9
+          },
+          {
+            "row": 2,
+            "col": 5,
+            "pixel_num": 4,
+            "red": 10,
+            "green": 11,
+            "blue": 12
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "pixel_num": 5,
+            "red": 13,
+            "green": 14,
+            "blue": 15
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "pixel_num": 6,
+            "red": 16,
+            "green": 17,
+            "blue": 18
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "pixel_num": 7,
+            "red": 19,
+            "green": 20,
+            "blue": 21
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "pixel_num": 8,
+            "red": 22,
+            "green": 23,
+            "blue": 24
+          },
+          {
+            "row": 1,
+            "col": 8,
+            "pixel_num": 9,
+            "red": 25,
+            "green": 26,
+            "blue": 27
+          },
+          {
+            "row": 1,
+            "col": 7,
+            "pixel_num": 10,
+            "red": 28,
+            "green": 29,
+            "blue": 30
+          },
+          {
+            "row": 1,
+            "col": 6,
+            "pixel_num": 11,
+            "red": 31,
+            "green": 32,
+            "blue": 33
+          },
+          {
+            "row": 1,
+            "col": 5,
+            "pixel_num": 12,
+            "red": 34,
+            "green": 35,
+            "blue": 36
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "pixel_num": 13,
+            "red": 37,
+            "green": 38,
+            "blue": 39
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "pixel_num": 14,
+            "red": 40,
+            "green": 41,
+            "blue": 42
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "pixel_num": 15,
+            "red": 43,
+            "green": 44,
+            "blue": 45
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "pixel_num": 16,
+            "red": 46,
+            "green": 47,
+            "blue": 48
+          }
+        ]
+      },
+      "ClubMateo:Movable Wash Light": {
+        "manufacturer": "ClubMateo",
+        "name": "Movable Wash Light",
+        "category": "Moving Head",
+        "modes": [
+          {
+            "name": "16ch",
+            "channels": [
+              {
+                "name": "Pan",
+                "type": "pan",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Fine Pan",
+                "type": "pan_fine",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Tilt",
+                "type": "tilt",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Fine Tilt",
+                "type": "tilt_fine",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pan Tilt Speed",
+                "type": "pan_tilt_speed",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Dimmer",
+                "type": "dimmer",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Stobe Speed",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "White",
+                "type": "white",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Zoom",
+                "type": "zoom",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Single Color Set",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Light Moving Mode",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "LIght Moving mode 2",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "NA",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              }
+            ]
+          }
+        ],
+        "ofl_key": null,
+        "is_custom": true,
+        "is_pixel_fixture": false,
+        "pixel_rows": 1,
+        "pixel_columns": 1,
+        "channels_per_pixel": 3,
+        "pixel_channel_offset": 0,
+        "pixel_channel_table": []
+      },
+      "ClubMateo:JW Webs": {
+        "manufacturer": "ClubMateo",
+        "name": "JW Webs",
+        "category": "Moving Head",
+        "modes": [
+          {
+            "name": "23ch",
+            "channels": [
+              {
+                "name": "Pan",
+                "type": "pan",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pan Fine",
+                "type": "pan_fine",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Tilt",
+                "type": "tilt",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Tilt fine",
+                "type": "tilt_fine",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Channel 5",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Channel 6",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Zoom",
+                "type": "zoom",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Dimmer",
+                "type": "dimmer",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "White",
+                "type": "white",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Channel 14",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Channel 15",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Channel 16",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Effect",
+                "type": "effect",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Effect Speed",
+                "type": "speed",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Red",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Green",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Blue",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "White",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Channel 23",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              }
+            ]
+          }
+        ],
+        "ofl_key": null,
+        "is_custom": true,
+        "is_pixel_fixture": false,
+        "pixel_rows": 1,
+        "pixel_columns": 1,
+        "channels_per_pixel": 3,
+        "pixel_channel_offset": 0,
+        "pixel_channel_table": []
+      },
+      "ClubMateo:Strobe (CH 125 Pixel Support)": {
+        "manufacturer": "ClubMateo",
+        "name": "Strobe (CH 125 Pixel Support)",
+        "category": "Pixels",
+        "modes": [
+          {
+            "name": "144ch",
+            "channels": [
+              {
+                "name": "Pixel 1 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 1 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 1 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 2 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 2 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 2 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 3 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 3 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 3 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 4 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 4 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 4 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 5 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 5 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 5 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 6 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 6 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 6 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 7 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 7 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 7 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 8 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 8 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 8 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 9 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 9 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 9 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 10 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 10 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 10 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 11 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 11 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 11 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 12 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 12 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 12 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 13 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 13 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 13 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 14 Red ",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 14 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 14 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 15 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 15 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 15 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 16 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 16 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 16 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 17 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 17 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 17 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 18 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 18 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 18 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 19 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 19 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 19 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 20 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 20 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 20 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 21 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 21 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 21 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 22 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 22 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 22 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 23 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 23 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 23 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 24 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 24 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 24 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 25 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 25 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 25 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 26 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 26 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 26 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 27 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 27 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 27 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 28 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 28 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 28 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 29 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 29 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 29 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 30 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 30 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 30 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 31 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 31 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 31 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 32 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 32 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 32 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 33 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 33 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 33 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 34 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 34 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 34 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 35 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 35 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 35 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 36 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 36 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 36 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 37 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 37 green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 37 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 38 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 38 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 38 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 39 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 39 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 39 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 40 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 40 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 40 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 41 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 41 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 41 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 42 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 42 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 42 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 43 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 43 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 43 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 44 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 44 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 44 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 45 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 45 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 45 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 46 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 46 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 46 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 47 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 47 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 47 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 48 Red",
+                "type": "red",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 48 Green",
+                "type": "green",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 48 Blue",
+                "type": "blue",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              }
+            ]
+          }
+        ],
+        "ofl_key": null,
+        "is_custom": true,
+        "is_pixel_fixture": true,
+        "pixel_rows": 12,
+        "pixel_columns": 4,
+        "channels_per_pixel": 3,
+        "pixel_channel_offset": 0,
+        "pixel_channel_table": [
+          {
+            "row": 12,
+            "col": 1,
+            "pixel_num": 1,
+            "red": 0,
+            "green": 1,
+            "blue": 2
+          },
+          {
+            "row": 11,
+            "col": 1,
+            "pixel_num": 2,
+            "red": 3,
+            "green": 4,
+            "blue": 5
+          },
+          {
+            "row": 10,
+            "col": 1,
+            "pixel_num": 3,
+            "red": 6,
+            "green": 7,
+            "blue": 8
+          },
+          {
+            "row": 9,
+            "col": 1,
+            "pixel_num": 4,
+            "red": 9,
+            "green": 10,
+            "blue": 11
+          },
+          {
+            "row": 8,
+            "col": 1,
+            "pixel_num": 5,
+            "red": 12,
+            "green": 13,
+            "blue": 14
+          },
+          {
+            "row": 7,
+            "col": 1,
+            "pixel_num": 6,
+            "red": 15,
+            "green": 16,
+            "blue": 17
+          },
+          {
+            "row": 6,
+            "col": 1,
+            "pixel_num": 7,
+            "red": 18,
+            "green": 19,
+            "blue": 20
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "pixel_num": 8,
+            "red": 21,
+            "green": 22,
+            "blue": 23
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "pixel_num": 9,
+            "red": 24,
+            "green": 25,
+            "blue": 26
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "pixel_num": 10,
+            "red": 27,
+            "green": 28,
+            "blue": 29
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "pixel_num": 11,
+            "red": 30,
+            "green": 31,
+            "blue": 32
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "pixel_num": 12,
+            "red": 33,
+            "green": 34,
+            "blue": 35
+          },
+          {
+            "row": 12,
+            "col": 2,
+            "pixel_num": 13,
+            "red": 36,
+            "green": 37,
+            "blue": 38
+          },
+          {
+            "row": 11,
+            "col": 2,
+            "pixel_num": 14,
+            "red": 39,
+            "green": 40,
+            "blue": 41
+          },
+          {
+            "row": 10,
+            "col": 2,
+            "pixel_num": 15,
+            "red": 42,
+            "green": 43,
+            "blue": 44
+          },
+          {
+            "row": 9,
+            "col": 2,
+            "pixel_num": 16,
+            "red": 45,
+            "green": 46,
+            "blue": 47
+          },
+          {
+            "row": 8,
+            "col": 2,
+            "pixel_num": 17,
+            "red": 48,
+            "green": 49,
+            "blue": 50
+          },
+          {
+            "row": 7,
+            "col": 2,
+            "pixel_num": 18,
+            "red": 51,
+            "green": 52,
+            "blue": 53
+          },
+          {
+            "row": 6,
+            "col": 2,
+            "pixel_num": 19,
+            "red": 54,
+            "green": 55,
+            "blue": 56
+          },
+          {
+            "row": 5,
+            "col": 2,
+            "pixel_num": 20,
+            "red": 57,
+            "green": 58,
+            "blue": 59
+          },
+          {
+            "row": 4,
+            "col": 2,
+            "pixel_num": 21,
+            "red": 60,
+            "green": 61,
+            "blue": 62
+          },
+          {
+            "row": 3,
+            "col": 2,
+            "pixel_num": 22,
+            "red": 63,
+            "green": 64,
+            "blue": 65
+          },
+          {
+            "row": 2,
+            "col": 2,
+            "pixel_num": 23,
+            "red": 66,
+            "green": 67,
+            "blue": 68
+          },
+          {
+            "row": 1,
+            "col": 2,
+            "pixel_num": 24,
+            "red": 69,
+            "green": 70,
+            "blue": 71
+          },
+          {
+            "row": 12,
+            "col": 3,
+            "pixel_num": 25,
+            "red": 72,
+            "green": 73,
+            "blue": 74
+          },
+          {
+            "row": 11,
+            "col": 3,
+            "pixel_num": 26,
+            "red": 75,
+            "green": 76,
+            "blue": 77
+          },
+          {
+            "row": 10,
+            "col": 3,
+            "pixel_num": 27,
+            "red": 78,
+            "green": 79,
+            "blue": 80
+          },
+          {
+            "row": 9,
+            "col": 3,
+            "pixel_num": 28,
+            "red": 81,
+            "green": 82,
+            "blue": 83
+          },
+          {
+            "row": 8,
+            "col": 3,
+            "pixel_num": 29,
+            "red": 84,
+            "green": 85,
+            "blue": 86
+          },
+          {
+            "row": 7,
+            "col": 3,
+            "pixel_num": 30,
+            "red": 87,
+            "green": 88,
+            "blue": 89
+          },
+          {
+            "row": 6,
+            "col": 3,
+            "pixel_num": 31,
+            "red": 90,
+            "green": 91,
+            "blue": 92
+          },
+          {
+            "row": 5,
+            "col": 3,
+            "pixel_num": 32,
+            "red": 93,
+            "green": 94,
+            "blue": 95
+          },
+          {
+            "row": 4,
+            "col": 3,
+            "pixel_num": 33,
+            "red": 96,
+            "green": 97,
+            "blue": 98
+          },
+          {
+            "row": 3,
+            "col": 3,
+            "pixel_num": 34,
+            "red": 99,
+            "green": 100,
+            "blue": 101
+          },
+          {
+            "row": 2,
+            "col": 3,
+            "pixel_num": 35,
+            "red": 102,
+            "green": 103,
+            "blue": 104
+          },
+          {
+            "row": 1,
+            "col": 3,
+            "pixel_num": 36,
+            "red": 105,
+            "green": 106,
+            "blue": 107
+          },
+          {
+            "row": 12,
+            "col": 4,
+            "pixel_num": 37,
+            "red": 108,
+            "green": 109,
+            "blue": 110
+          },
+          {
+            "row": 11,
+            "col": 4,
+            "pixel_num": 38,
+            "red": 111,
+            "green": 112,
+            "blue": 113
+          },
+          {
+            "row": 10,
+            "col": 4,
+            "pixel_num": 39,
+            "red": 114,
+            "green": 115,
+            "blue": 116
+          },
+          {
+            "row": 9,
+            "col": 4,
+            "pixel_num": 40,
+            "red": 117,
+            "green": 118,
+            "blue": 119
+          },
+          {
+            "row": 8,
+            "col": 4,
+            "pixel_num": 41,
+            "red": 120,
+            "green": 121,
+            "blue": 122
+          },
+          {
+            "row": 7,
+            "col": 4,
+            "pixel_num": 42,
+            "red": 123,
+            "green": 124,
+            "blue": 125
+          },
+          {
+            "row": 6,
+            "col": 4,
+            "pixel_num": 43,
+            "red": 126,
+            "green": 127,
+            "blue": 128
+          },
+          {
+            "row": 5,
+            "col": 4,
+            "pixel_num": 44,
+            "red": 129,
+            "green": 130,
+            "blue": 131
+          },
+          {
+            "row": 4,
+            "col": 4,
+            "pixel_num": 45,
+            "red": 132,
+            "green": 133,
+            "blue": 134
+          },
+          {
+            "row": 3,
+            "col": 4,
+            "pixel_num": 46,
+            "red": 135,
+            "green": 136,
+            "blue": 137
+          },
+          {
+            "row": 2,
+            "col": 4,
+            "pixel_num": 47,
+            "red": 138,
+            "green": 139,
+            "blue": 140
+          },
+          {
+            "row": 1,
+            "col": 4,
+            "pixel_num": 48,
+            "red": 141,
+            "green": 142,
+            "blue": 143
+          }
+        ]
+      },
+      "ClubMateo:Spots": {
+        "manufacturer": "ClubMateo",
+        "name": "Spots",
+        "category": "Other",
+        "modes": [
+          {
+            "name": "12ch",
+            "channels": [
+              {
+                "name": "Pan",
+                "type": "pan",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pan Fine",
+                "type": "pan_fine",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Tilt",
+                "type": "tilt",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Tilt Fine",
+                "type": "tilt_fine",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pan Tilt Speed",
+                "type": "pan_tilt_speed",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Shutter",
+                "type": "dimmer",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Strobe Speed",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Color Wheel",
+                "type": "color_wheel",
+                "default": 0,
+                "color_wheel_colors": [
+                  {
+                    "name": "White",
+                    "value": 0,
+                    "color": "#ffffff"
+                  },
+                  {
+                    "name": "Red",
+                    "value": 17,
+                    "color": "#ff0000"
+                  },
+                  {
+                    "name": "Blue",
+                    "value": 53,
+                    "color": "#0000ff"
+                  },
+                  {
+                    "name": "Yellow",
+                    "value": 35,
+                    "color": "#ffff00"
+                  },
+                  {
+                    "name": "Green",
+                    "value": 42,
+                    "color": "#00ff00"
+                  },
+                  {
+                    "name": "Orange",
+                    "value": 29,
+                    "color": "#ff8c00"
+                  },
+                  {
+                    "name": "Cyan",
+                    "value": 72,
+                    "color": "#00ffff"
+                  },
+                  {
+                    "name": "Magenta",
+                    "value": 67,
+                    "color": "#ff00ff"
+                  }
+                ],
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Gobo",
+                "type": "gobo",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": [
+                  {
+                    "name": "Gobo 1",
+                    "value": 0
+                  },
+                  {
+                    "name": "Gobo 2",
+                    "value": 20
+                  },
+                  {
+                    "name": "Gobo 3",
+                    "value": 40
+                  },
+                  {
+                    "name": "Gobo 4",
+                    "value": 60
+                  },
+                  {
+                    "name": "Gobo 5",
+                    "value": 80
+                  },
+                  {
+                    "name": "Gobo 6",
+                    "value": 100
+                  }
+                ]
+              },
+              {
+                "name": "Prism and Roate Speed",
+                "type": "prism",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Auto Modes",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "NA",
+                "type": "disabled",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              }
+            ]
+          }
+        ],
+        "ofl_key": null,
+        "is_custom": true,
+        "is_pixel_fixture": false,
+        "pixel_rows": 1,
+        "pixel_columns": 1,
+        "channels_per_pixel": 3,
+        "pixel_channel_offset": 0,
+        "pixel_channel_table": []
+      },
+      "ClubMateo:Strobe Flashers (Pixel Mapable)": {
+        "manufacturer": "ClubMateo",
+        "name": "Strobe Flashers (Pixel Mapable)",
+        "category": "Strobe",
+        "modes": [
+          {
+            "name": "8ch",
+            "channels": [
+              {
+                "name": "Pixel 1 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 2 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 3 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 4 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 5 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 6 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 7 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              },
+              {
+                "name": "Pixel 8 Strobe",
+                "type": "strobe",
+                "default": 0,
+                "color_wheel_colors": null,
+                "effect_values": null,
+                "gobo_slots": null
+              }
+            ]
+          }
+        ],
+        "ofl_key": null,
+        "is_custom": true,
+        "is_pixel_fixture": true,
+        "pixel_rows": 8,
+        "pixel_columns": 1,
+        "channels_per_pixel": 1,
+        "pixel_channel_offset": 0,
+        "pixel_channel_table": [
+          {
+            "row": 8,
+            "col": 1,
+            "pixel_num": 1,
+            "dimmer": 0
+          },
+          {
+            "row": 7,
+            "col": 1,
+            "pixel_num": 2,
+            "dimmer": 1
+          },
+          {
+            "row": 6,
+            "col": 1,
+            "pixel_num": 3,
+            "dimmer": 2
+          },
+          {
+            "row": 5,
+            "col": 1,
+            "pixel_num": 4,
+            "dimmer": 3
+          },
+          {
+            "row": 4,
+            "col": 1,
+            "pixel_num": 5,
+            "dimmer": 4
+          },
+          {
+            "row": 3,
+            "col": 1,
+            "pixel_num": 6,
+            "dimmer": 5
+          },
+          {
+            "row": 2,
+            "col": 1,
+            "pixel_num": 7,
+            "dimmer": 6
+          },
+          {
+            "row": 1,
+            "col": 1,
+            "pixel_num": 8,
+            "dimmer": 7
+          }
+        ]
+      }
+    },
+    "artnet_ip": "255.255.255.255",
+    "artnet_fps": 44,
+    "master_intensity": 43
+  },
+  "smpte_markers": [
+    {
+      "t": 0.0,
+      "name": "Timecode",
+      "duration": 30.0,
+      "source": "smpte",
+      "device": "Auto",
+      "frame_rate": 30.0,
+      "use_smpte_rate": false,
+      "is_master": true
+    }
+  ],
+  "smpte_enabled": false,
+  "smpte_input_device": "Auto",
+  "smpte_frame_rate": "30.0",
+  "network_interface": "192.168.15.88",
+  "audio_device": 11,
+  "midi_output_port": "Disable MIDI Output",
+  "recent_osc_ips": [
+    "127.0.0.1",
+    "192.168.0.79"
+  ],
+  "osc_presets": {},
+  "midi_presets": {
+    "MIDI": {
+      "note": 60,
+      "velocity": 100,
+      "channel": 1,
+      "duration": 0.1,
+      "label": ""
+    },
+    "Testing MIDI": {
+      "note": 60,
+      "velocity": 100,
+      "channel": 1,
+      "duration": 0.1,
+      "label": ""
+    }
+  },
+  "tts_presets": [],
+  "loop_enabled": false,
+  "loop_start": 0.0,
+  "loop_end": 0.0,
+  "cue_points": {},
+  "session_priority_enabled": true,
+  "session_priorities": {},
+  "session_enabled": {},
+  "osc_network_interface": "0.0.0.0",
+  "session_lane_assignments": {},
+  "session_lane_index_assignments": {},
+  "created_artnet_lanes": [
+    0,
+    1
+  ],
+  "lane_names": {},
+  "last_tts_device": "[8] Primary Sound Driver"
+}

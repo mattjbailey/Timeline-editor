@@ -137,3 +137,58 @@ def test_wave_offset_produces_staggered_phase_across_group():
     assert evaluate_look(sequence, first)["0:tilt"] == 100.0
     assert evaluate_look(sequence, second)["0:tilt"] == 50.0
 
+
+def test_offset_applies_even_in_simultaneous_distribution():
+    sequence = FixtureSequence(distribution="simultaneous", stagger_seconds=0.5)
+    assert sequence.fixture_start_offset(0, 2) == 0.0
+    assert sequence.fixture_start_offset(1, 2) == 0.5
+    assert sequence.fixture_start_offset(2, 3) == 1.0
+
+
+def test_marker_time_reaches_late_markers_when_speed_above_one():
+    sequence = FixtureSequence(duration=4.0, speed_multiplier=2.0, loop=False)
+    # At half the raw duration of wall-clock time we should be at the end.
+    assert sequence.marker_time(2.0) == 4.0
+    # A late marker at t=3 must be reachable in the local timeline.
+    assert sequence.marker_time(1.5) == 3.0
+
+
+def test_loop_wrap_stays_off_between_last_and_first_when_both_off():
+    sequence = FixtureSequence(
+        duration=4.0,
+        loop=True,
+        markers=[
+            SequenceMarker(time=1.0, looks=[FixtureLook("src", {"0:dimmer": 0})]),
+            SequenceMarker(time=2.0, looks=[FixtureLook("src", {"0:dimmer": 255})]),
+            SequenceMarker(time=3.0, looks=[FixtureLook("src", {"0:dimmer": 0})]),
+        ],
+    )
+    # Before the first marker and after the last marker (the loop wrap) the
+    # dimmer must stay off, not jump on.
+    assert evaluate_look(sequence, 0.5)["0:dimmer"] == 0
+    assert evaluate_look(sequence, 3.5)["0:dimmer"] == 0
+    assert evaluate_look(sequence, 0.0)["0:dimmer"] == 0
+
+
+def test_segment_snap_mode_holds_left_value_without_fading():
+    sequence = FixtureSequence(
+        duration=4.0,
+        loop=False,
+        markers=[
+            SequenceMarker(
+                time=0.0,
+                looks=[FixtureLook("src", {"0:dimmer": 255})],
+                segment_mode="step",
+            ),
+            SequenceMarker(time=2.0, looks=[FixtureLook("src", {"0:dimmer": 0})]),
+        ],
+    )
+    # A snapping segment holds the left look across the whole span, then jumps.
+    assert evaluate_look(sequence, 0.5)["0:dimmer"] == 255
+    assert evaluate_look(sequence, 1.9)["0:dimmer"] == 255
+    assert evaluate_look(sequence, 2.0)["0:dimmer"] == 0
+
+    # Flipping the same segment back to smooth restores fading.
+    sequence.markers[0].segment_mode = "smooth"
+    assert evaluate_look(sequence, 1.0)["0:dimmer"] == 127.5
+

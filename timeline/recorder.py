@@ -10,9 +10,21 @@ class Recorder:
     
     def __init__(self, port=6454):
         self.port = port
-        self.recording = False
+        self._lock = threading.Lock()
+        self._recording = False
         self.events = []
-        self.sock = None
+        self._sock = None
+        self._thread = None
+    
+    @property
+    def recording(self):
+        with self._lock:
+            return self._recording
+    
+    @recording.setter
+    def recording(self, value):
+        with self._lock:
+            self._recording = value
     
     def start(self):
         """Start recording."""
@@ -20,17 +32,21 @@ class Recorder:
         self.events = []
         
         def record_thread():
+            sock = None
             try:
-                self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-                self.sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-                self.sock.bind(("", self.port))
-                self.sock.settimeout(0.1)
+                sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+                sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+                sock.bind(("", self.port))
+                sock.settimeout(0.1)
+                
+                with self._lock:
+                    self._sock = sock
                 
                 start_time = time.perf_counter()
                 
                 while self.recording:
                     try:
-                        data, addr = self.sock.recvfrom(4096)
+                        data, addr = sock.recvfrom(4096)
                         elapsed = time.perf_counter() - start_time
                         
                         if len(data) > 18:
@@ -48,22 +64,25 @@ class Recorder:
                             self.events.append(evt)
                     except socket.timeout:
                         continue
-                
-                self.sock.close()
             except Exception as e:
                 print(f"Record error: {e}")
+            finally:
+                # Always close socket in finally block
+                with self._lock:
+                    self._sock = None
+                if sock:
+                    try:
+                        sock.close()
+                    except Exception:
+                        pass
         
-        thread = threading.Thread(target=record_thread, daemon=True)
-        thread.start()
+        self._thread = threading.Thread(target=record_thread, daemon=True)
+        self._thread.start()
     
     def stop(self):
         """Stop recording."""
         self.recording = False
-        if self.sock:
-            try:
-                self.sock.close()
-            except:
-                pass
+        # Don't close socket here - let the thread handle cleanup
     
     def get_events(self):
         """Get recorded events."""

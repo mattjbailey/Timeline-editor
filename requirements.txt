@@ -1,3 +1,28 @@
 numpy
+imageio-ffmpeg
+yt-dlp[default]>=2026.11.23
 pillow
 python-osc
+sounddevice
+soundcard
+pyaudiowpatch
+sv-ttk
+# Text-to-speech engine (offline)
+pyttsx3
+# Video playback support (requires VLC media player installed on system)
+python-vlc
+screeninfo
+# Video audio extraction for waveform display (optional but recommended)
+moviepy
+# Web remote control server
+flask
+flask-socketio
+gevent
+gevent-websocket
+# QR code generation for remote control
+segno
+# MIDI controller support (for macOS/Linux - Windows uses native winmm)
+# mido
+# python-rtmidi
+# Licensing SDK
+appertini @ http://www.appertini.com/static/sdk/appertini-1.0.3-py3-none-any.whl

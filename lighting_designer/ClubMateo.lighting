@@ -1,0 +1,105 @@
+{
+  "name": "My Show",
+  "universe_count": 4,
+  "fixtures": [
+    {
+      "id": "13cdb970-ae00-49c5-95f1-3a34ed3c99ce",
+      "profile": {
+        "manufacturer": "ClubMateo",
+        "name": "Strobes",
+        "category": "Strobe",
+        "modes": [
+          {
+            "name": "15ch",
+            "channels": [
+              {
+                "name": "Red",
+                "type": "red",
+                "default": 0
+              },
+              {
+                "name": "Green",
+                "type": "green",
+                "default": 0
+              },
+              {
+                "name": "Blue",
+                "type": "blue",
+                "default": 0
+              },
+              {
+                "name": "White",
+                "type": "effect",
+                "default": 0
+              },
+              {
+                "name": "Channel 5",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 6",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 7",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 8",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 9",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 10",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 11",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 12",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 13",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 14",
+                "type": "dimmer",
+                "default": 0
+              },
+              {
+                "name": "Channel 15",
+                "type": "dimmer",
+                "default": 0
+              }
+            ]
+          }
+        ],
+        "ofl_key": null,
+        "is_custom": true
+      },
+      "mode_name": "15ch",
+      "universe": 1,
+      "address": 55,
+      "label": "Strobe #1"
+    }
+  ],
+  "groups": [],
+  "artnet_ip": "255.255.255.255",
+  "artnet_fps": 44
+}

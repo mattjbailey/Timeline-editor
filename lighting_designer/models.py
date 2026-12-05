@@ -533,6 +533,7 @@ class EffectLayer:
     cycle_seconds: float = 0.0
     direction: str = "forward"
     fixture_offset: float = 0.25
+    phase_offset: float = 0.0
     # Movement
     movement_pattern: str = "none"
     pan_min: int = 0
@@ -584,6 +585,7 @@ class EffectLayer:
             'intensity_max': self.intensity_max,
             'speed_bpm': self.speed_bpm, 'cycle_seconds': self.cycle_seconds,
             'direction': self.direction, 'fixture_offset': self.fixture_offset,
+            'phase_offset': self.phase_offset,
             'movement_pattern': self.movement_pattern,
             'pan_min': self.pan_min, 'pan_max': self.pan_max,
             'tilt_min': self.tilt_min, 'tilt_max': self.tilt_max,
@@ -639,6 +641,7 @@ class EffectLayer:
             cycle_seconds=data.get('cycle_seconds', 0.0),
             direction=data.get('direction', 'forward'),
             fixture_offset=float(data.get('fixture_offset', 0.25)),
+            phase_offset=float(data.get('phase_offset', 0.0)),
             movement_pattern=data.get('movement_pattern', 'none'),
             pan_min=data.get('pan_min', 0), pan_max=data.get('pan_max', 255),
             tilt_min=data.get('tilt_min', 64), tilt_max=data.get('tilt_max', 192),
@@ -720,13 +723,18 @@ class EffectLayer:
         elif self.layer_type == 'pixel':
             pass  # pixel layer — etype already set from pixel effect buttons
         elif self.layer_type == '':
-            # Multi-aspect or unset layer_type — fall back to _ui_type_key
-            # (set by the GUI when the user last clicked a type button) so
-            # dimmer / strobe / etc. still route to the correct engine path.
+            # Multi-aspect or unset layer_type — a single layer can only carry
+            # one effect_type, so prefer the aspect that needs special engine
+            # routing (dimmer / strobe) over a plain color aspect.  Use
+            # _touched_types (every type button the user configured) and fall
+            # back to _ui_type_key (last clicked).  Without this, a Color+Dimmer
+            # layer saved while the Color tab was active loses its dimmer effect
+            # ("lights just show rainbow, dimmer missing").
             ui_key = getattr(self, '_ui_type_key', None)
-            if ui_key == 'dimmer':
+            touched = getattr(self, '_touched_types', None) or set()
+            if 'dimmer' in touched or ui_key == 'dimmer':
                 etype = "dimmer_fx"
-            elif ui_key == 'strobe':
+            elif 'strobe' in touched or ui_key == 'strobe':
                 etype = "strobe"
             elif ui_key == 'movement':
                 etype = "static"
@@ -750,6 +758,7 @@ class EffectLayer:
             cycle_seconds=self.cycle_seconds,
             direction=self.direction,
             fixture_offset=self.fixture_offset,
+            phase_offset=self.phase_offset,
             movement_pattern=mpat,
             pan_min=self.pan_min, pan_max=self.pan_max,
             tilt_min=self.tilt_min, tilt_max=self.tilt_max,

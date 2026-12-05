@@ -35,7 +35,7 @@ from PyQt6.QtGui import (
 )
 from PyQt6.QtWidgets import (
     QDialog, QVBoxLayout, QHBoxLayout, QPushButton, QLabel, QListWidget,
-    QListWidgetItem, QSplitter, QFrame, QWidget, QSizePolicy, QScrollArea,
+    QListWidgetItem, QTabWidget, QSplitter, QFrame, QWidget, QSizePolicy, QScrollArea,
     QMessageBox, QMenu, QDoubleSpinBox, QProgressDialog, QLineEdit,
 )
 
@@ -78,7 +78,8 @@ class SongTimelineClip:
              clip_type: str = "preset") -> 'SongTimelineClip':
         return cls(id=str(uuid.uuid4()), preset_id=preset_id,
                    preset_name=preset_name, start=start, length=length,
-                   color=color, clip_type=clip_type)
+                   color=color, clip_type=clip_type,
+                   params={'blend_mode': 'max'} if clip_type == 'preset' else {})
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -560,7 +561,93 @@ def _stop_overlay_builtin(gui, clip: 'SongTimelineClip', eid: str) -> None:
 _clip_layer_eids: dict = {}  # clip eid -> list[str] of engine effect ids
 
 
-def _fire_clip(gui, clip: SongTimelineClip, effect_id_prefix: str = "stl") -> None:
+def _clip_blend_mode(clip: SongTimelineClip) -> str:
+    mode = clip.params.get('blend_mode', 'replace')
+    return mode if mode in ('replace', 'max', 'add') else 'replace'
+
+
+def _set_clip_effect_blend(params, clip: SongTimelineClip, eid: str) -> None:
+    params.blend_mode = _clip_blend_mode(clip)
+    params.blend_group = eid
+    _apply_clip_speed(params, _clip_speed(clip))
+
+
+def _clip_speed(clip: SongTimelineClip) -> float:
+    try:
+        return max(0.05, float(clip.params.get('speed', 1.0)))
+    except (TypeError, ValueError):
+        return 1.0
+
+
+def _apply_clip_speed(params, speed: float) -> None:
+    base = getattr(params, '_clip_base_timing', None)
+    if base is None:
+        base = (params.speed_bpm, params.cycle_seconds)
+        params._clip_base_timing = base
+    params.speed_bpm = base[0] * speed
+    params.cycle_seconds = base[1] / speed if base[1] > 0 else base[1]
+
+
+def _clip_supports_speed(clip: SongTimelineClip) -> bool:
+    return (getattr(clip, 'clip_type', 'preset') == 'preset'
+            and not _is_visual_effect(clip.preset_id)
+            and not _is_builtin_overlay(clip.preset_id)
+            and not _is_sequence_preset(clip.preset_id))
+
+
+def _update_running_clip_speed(gui, clip: SongTimelineClip) -> None:
+    engine = getattr(gui, 'effect_engine', None)
+    if engine is None:
+        return
+    groups = {f'stl_{clip.id}', f'stl_prev_{clip.id}'}
+    speed = _clip_speed(clip)
+    for active in list(engine._active_effects.values()):
+        if active.effect.blend_group in groups:
+            _apply_clip_speed(active.effect, speed)
+
+
+_VISUAL_EFFECT_PREFIX = 'visual_effect:'
+
+
+def _is_visual_effect(preset_id: str) -> bool:
+    return isinstance(preset_id, str) and preset_id.startswith(_VISUAL_EFFECT_PREFIX)
+
+
+def _visual_effect_catalog() -> list:
+    try:
+        from .visualizer_effects import get_effect_names
+    except ImportError:
+        from visualizer_effects import get_effect_names
+    return get_effect_names()
+
+
+def _fire_visual_effect_clip(gui, clip: SongTimelineClip, eid: str, position=None) -> None:
+    try:
+        from .visualizer_engine import VisualizerItem
+        from .visualizer_effects import VisualEffectParams
+    except ImportError:
+        from visualizer_engine import VisualizerItem
+        from visualizer_effects import VisualEffectParams
+    engine = getattr(gui, '_viz_engine', None)
+    if engine is None:
+        try:
+            from .visualizer_tab import _ensure_engine
+        except ImportError:
+            from visualizer_tab import _ensure_engine
+        _ensure_engine(gui)
+        engine = gui._viz_engine
+    effect_type = clip.preset_id[len(_VISUAL_EFFECT_PREFIX):]
+    params = VisualEffectParams.from_dict(clip.params.get('visual_params', {}))
+    item = VisualizerItem(id=eid, name=clip.preset_name or effect_type,
+                          source_type='effect', effect_type=effect_type, effect_params=params)
+    offset = max(0.0, position - clip.start) if position is not None else 0.0
+    engine.start_timeline_visual_effect(eid, item, offset=offset)
+
+
+def _fire_clip(gui, clip: SongTimelineClip, effect_id_prefix: str = "stl", *, position=None) -> None:
+    if _is_visual_effect(clip.preset_id):
+        _fire_visual_effect_clip(gui, clip, f'{effect_id_prefix}_{clip.id}', position)
+        return
     # Trigger clip: fire-and-forget MIDI/OSC send.
     if getattr(clip, 'clip_type', 'preset') == 'trigger':
         _fire_trigger(gui, clip)
@@ -606,15 +693,8 @@ def _fire_clip(gui, clip: SongTimelineClip, effect_id_prefix: str = "stl") -> No
                 if not layer.enabled:
                     continue
                 params = layer.to_effect_params()
-                # Mirror the safeguard in gui._execute_preset: prevent a
-                # default intensity layer (0..100) from being treated as a
-                # pulse when the user just wanted a hold.
-                if (layer.layer_type == 'intensity'
-                        and layer.effect_type == 'static'
-                        and params.effect_type == 'pulse'):
-                    params.effect_type = 'static'
-                    params.intensity_min = layer.intensity
-                    params.intensity_max = layer.intensity
+                params.stack_order = idx
+                _set_clip_effect_blend(params, clip, eid)
                 layer_eid = f"{eid}__L{idx}_{layer.id}"
                 try:
                     eng.start_effect_htp(layer_eid, params,
@@ -635,6 +715,7 @@ def _fire_clip(gui, clip: SongTimelineClip, effect_id_prefix: str = "stl") -> No
     if not params:
         _stl_log(f"FIRE SKIP (no params): clip={clip.id[:8]}")
         return
+    _set_clip_effect_blend(params, clip, eid)
     _stl_log(f"FIRE: eid={eid[:30]} duration={clip.length:.2f}s start={clip.start:.2f}")
     try:
         eng.start_effect_htp(eid, params,
@@ -647,6 +728,11 @@ def _fire_clip(gui, clip: SongTimelineClip, effect_id_prefix: str = "stl") -> No
 
 
 def _stop_clip(gui, clip: SongTimelineClip, effect_id_prefix: str = "stl") -> None:
+    if _is_visual_effect(clip.preset_id):
+        engine = getattr(gui, '_viz_engine', None)
+        if engine is not None:
+            engine.stop_timeline_visual_effect(f'{effect_id_prefix}_{clip.id}')
+        return
     # Trigger clips are fire-and-forget — nothing to stop.
     if getattr(clip, 'clip_type', 'preset') == 'trigger':
         return
@@ -890,7 +976,7 @@ class _RuntimePlayer:
                     to_stop.append(clip)
             if to_fire or to_stop:
                 gui = self.gui
-                def _dispatch(fire=to_fire, stop=to_stop, g=gui):
+                def _dispatch(fire=to_fire, stop=to_stop, g=gui, position=t):
                     for c in stop:
                         try:
                             _stop_clip(g, c)
@@ -898,7 +984,7 @@ class _RuntimePlayer:
                             print(f"[SongTimeline] runtime _stop_clip failed: {e}")
                     for c in fire:
                         try:
-                            _fire_clip(g, c)
+                            _fire_clip(g, c, position=position)
                         except Exception as e:
                             print(f"[SongTimeline] runtime _fire_clip failed: {e}")
                 QTimer.singleShot(0, _dispatch)
@@ -1213,10 +1299,23 @@ class _PresetListWidget(QListWidget):
         if pid:
             self.previewRequested.emit(pid, name)
 
-    def refresh(self, search: str = "") -> None:
+    def refresh(self, search: str = "", page_id: str = "") -> None:
         self.clear()
         s = (search or "").strip().lower()
+        allowed_preset_ids = None
+        if page_id:
+            pages = getattr(getattr(self.gui, 'project', None), 'execute_pages', []) or []
+            matching_page = next((page for page in pages if page.id == page_id), None)
+            allowed_preset_ids = set(getattr(matching_page, 'preset_ids', []) or []) if matching_page else set()
         for p in _all_presets(self.gui):
+            preset_id = getattr(p, 'id', '')
+            if allowed_preset_ids is not None and not getattr(p, '_builtin', False):
+                if preset_id not in allowed_preset_ids:
+                    continue
+            if page_id == '__video_effects__':
+                continue
+            if page_id == '__triggers__':
+                continue
             name = getattr(p, 'name', '?')
             if s and s not in name.lower():
                 continue
@@ -1263,9 +1362,27 @@ class _PresetListWidget(QListWidget):
                 pass
             self.addItem(it)
 
+        visual_effects = [entry for entry in _visual_effect_catalog() if not s or s in entry[1].lower()]
+        if visual_effects and page_id in ('', '__video_effects__'):
+            if page_id == '__video_effects__':
+                header = QListWidgetItem('Video Effects')
+            else:
+                header = QListWidgetItem('Video Effects')
+            header.setFlags(Qt.ItemFlag.NoItemFlags)
+            header.setForeground(QColor('#65cbd8'))
+            self.addItem(header)
+            for effect_type, name, description in visual_effects:
+                entry = QListWidgetItem(f'Video: {name}')
+                entry.setData(Qt.ItemDataRole.UserRole, f'{_VISUAL_EFFECT_PREFIX}{effect_type}')
+                entry.setData(Qt.ItemDataRole.UserRole + 1, name)
+                entry.setData(Qt.ItemDataRole.UserRole + 2, '#65cbd8')
+                entry.setData(Qt.ItemDataRole.UserRole + 3, False)
+                entry.setToolTip(description)
+                self.addItem(entry)
+
         # ── MIDI / OSC Trigger section ──────────────────────────────────
         shortcuts = _all_shortcuts(self.gui)
-        if shortcuts:
+        if shortcuts and page_id in ('', '__triggers__'):
             # Separator header (not interactive)
             sep = QListWidgetItem("\u2500\u2500 MIDI / OSC Triggers \u2500\u2500")
             sep.setFlags(Qt.ItemFlag.NoItemFlags)
@@ -2238,11 +2355,46 @@ class _TimelineCanvas(QFrame):
             menu.addAction("Paste at Playhead\tCtrl+V", self._paste_at_playhead)
             menu.addSeparator()
             menu.addAction(f"Duplicate {sel_word}\tCtrl+D", self._duplicate_selected)
+            blend_allowed = (clip.clip_type == 'preset' and not _is_visual_effect(clip.preset_id)
+                             and not _is_builtin_overlay(clip.preset_id)
+                             and not _is_sequence_preset(clip.preset_id))
+            if blend_allowed:
+                blend_menu = menu.addMenu('Blend')
+                for label, mode in [('Replace', 'replace'), ('Max', 'max'), ('Add', 'add')]:
+                    action = blend_menu.addAction(label)
+                    action.setCheckable(True)
+                    action.setChecked(_clip_blend_mode(clip) == mode)
+                    action.triggered.connect(lambda checked=False, value=mode: self._set_selected_blend(value))
             menu.addSeparator()
             menu.addAction(f"Delete {sel_word}\tDel", self._delete_selected)
         else:
             menu.addAction("Paste at Playhead\tCtrl+V", self._paste_at_playhead)
         menu.exec(ev.globalPos())
+
+    def _set_selected_blend(self, mode: str):
+        if mode not in ('replace', 'max', 'add'):
+            return
+        gui = getattr(self.window(), 'gui', None)
+        engine = getattr(gui, 'effect_engine', None)
+        changed = False
+        for clip in self._selected_clips_in_order():
+            excluded = (clip.clip_type != 'preset' or _is_visual_effect(clip.preset_id)
+                        or _is_builtin_overlay(clip.preset_id)
+                        or _is_sequence_preset(clip.preset_id) or self._is_lane_locked(clip.lane))
+            if excluded:
+                continue
+            if _clip_blend_mode(clip) != mode:
+                clip.params['blend_mode'] = mode
+                if engine is not None:
+                    groups = {f'stl_{clip.id}', f'stl_prev_{clip.id}'}
+                    for active in list(engine._active_effects.values()):
+                        if active.effect.blend_group in groups:
+                            active.effect.blend_mode = mode
+                changed = True
+        if changed:
+            self.selectionChanged.emit(self.selected_clip())
+            self.update()
+            self.changed.emit()
 
     # ---- clipboard / edit ops ----
     def _selected_clips_in_order(self) -> list:
@@ -2517,6 +2669,53 @@ class SongTimelineEditor(QDialog):
         self._undo_stack.append(self._snapshot_clips())
 
     # ---- UI ----
+    def _build_preset_page_tabs(self) -> None:
+        """Create timeline drag lists organized exactly like Execute shortcut tabs."""
+        self.page_tabs.clear()
+        self.preset_pages.clear()
+        self.preset_page_lists.clear()
+
+        def add_page(tab_id: str, tab_name: str):
+            page = QWidget()
+            layout = QVBoxLayout(page)
+            layout.setContentsMargins(0, 0, 0, 0)
+            preset_list = _PresetListWidget(self.gui)
+            preset_list.previewRequested.connect(self._start_preset_preview)
+            preset_list.stopPreviewRequested.connect(self._stop_preset_preview)
+            preset_list.interactionStarted.connect(self._on_preset_interaction)
+            layout.addWidget(preset_list, 1)
+            self.page_tabs.addTab(page, tab_name)
+            preset_list.refresh(self.search.text(), tab_id)
+            self.preset_pages[tab_id] = page
+            self.preset_page_lists[tab_id] = preset_list
+
+        project = getattr(self.gui, 'project', None)
+        execute_pages = getattr(project, 'execute_pages', []) or []
+        for execute_page in execute_pages:
+            add_page(execute_page.id, execute_page.name)
+
+        add_page('__video_effects__', 'Video Effects')
+        add_page('__triggers__', 'Triggers')
+        add_page('', 'All')
+
+        self.preset_list = self.preset_page_lists.get(
+            execute_pages[0].id if execute_pages else '',
+            next(iter(self.preset_page_lists.values()), None),
+        )
+        if self.preset_list is not None:
+            self.preset_list.refresh(self.search.text(),
+                                     execute_pages[0].id if execute_pages else '')
+
+        def refresh_all(search: str):
+            for tab_id, preset_list in self.preset_page_lists.items():
+                preset_list.refresh(search, tab_id)
+
+        try:
+            self.search.textChanged.disconnect()
+        except Exception:
+            pass
+        self.search.textChanged.connect(refresh_all)
+
     def _build_ui(self) -> None:
         root = QVBoxLayout(self)
         root.setContentsMargins(8, 8, 8, 8)
@@ -2595,12 +2794,15 @@ class SongTimelineEditor(QDialog):
         self.search.setPlaceholderText("Filter…")
         self.search.textChanged.connect(lambda s: self.preset_list.refresh(s))
         lv.addWidget(self.search)
+        self.page_tabs = QTabWidget()
+        self.page_tabs.setUsesScrollButtons(True)
+        self.page_tabs.setElideMode(Qt.TextElideMode.ElideNone)
+        lv.addWidget(self.page_tabs)
+        self.preset_pages: dict[str, QWidget] = {}
+        self.preset_page_lists: dict[str, _PresetListWidget] = {}
         self.preset_list = _PresetListWidget(self.gui)
-        # Wire live-preview actions from the preset list to the editor.
-        self.preset_list.previewRequested.connect(self._start_preset_preview)
-        self.preset_list.stopPreviewRequested.connect(self._stop_preset_preview)
-        self.preset_list.interactionStarted.connect(self._on_preset_interaction)
-        lv.addWidget(self.preset_list, 1)
+        self._build_preset_page_tabs()
+        # Wire live-preview actions from each preset list to the editor.
         split.addWidget(left)
 
         # Right: scroll area with canvas + clip inspector below
@@ -2659,6 +2861,19 @@ class SongTimelineEditor(QDialog):
         insp.addWidget(self.sp_overlay_pct)
         self.lbl_overlay_pct.setVisible(False)
         self.sp_overlay_pct.setVisible(False)
+        insp.addSpacing(10)
+        self.lbl_speed = QLabel("Speed:")
+        self.sp_speed = QDoubleSpinBox()
+        self.sp_speed.setRange(0.05, 20.0)
+        self.sp_speed.setDecimals(2)
+        self.sp_speed.setSingleStep(0.1)
+        self.sp_speed.setSuffix(" x")
+        self.sp_speed.setValue(1.0)
+        self.sp_speed.setToolTip("Speed of this clip's effect only (1.00 x = as saved). "
+                                 "Master speed still scales everything on top.")
+        self.sp_speed.valueChanged.connect(self._inspector_apply)
+        insp.addWidget(self.lbl_speed)
+        insp.addWidget(self.sp_speed)
         insp.addStretch(1)
         self.btn_del = QPushButton("Delete Selected")
         self.btn_del.clicked.connect(self.canvas._delete_selected)
@@ -2997,6 +3212,11 @@ class SongTimelineEditor(QDialog):
         # Always stop any prior preview first.
         self._stop_preset_preview()
         eid = self._preview_eid(preset_id)
+        if _is_visual_effect(preset_id):
+            clip = SongTimelineClip(id='audition', preset_id=preset_id, preset_name=preset_name)
+            _fire_visual_effect_clip(self.gui, clip, eid)
+            self._previewing_preset_id = preset_id
+            return
         # Built-in Video Overlay presets bypass the effect engine: simulate
         # them via a synthetic clip whose length is reasonable for preview.
         if _is_builtin_overlay(preset_id):
@@ -3074,12 +3294,7 @@ class SongTimelineEditor(QDialog):
                     if not layer.enabled:
                         continue
                     lparams = layer.to_effect_params()
-                    if (layer.layer_type == 'intensity'
-                            and layer.effect_type == 'static'
-                            and lparams.effect_type == 'pulse'):
-                        lparams.effect_type = 'static'
-                        lparams.intensity_min = layer.intensity
-                        lparams.intensity_max = layer.intensity
+                    lparams.stack_order = idx
                     layer_id = getattr(layer, 'id', '') or f"layer_{idx}"
                     layer_eid = f"{eid}__L{idx}_{layer_id}"
                     try:
@@ -3134,7 +3349,11 @@ class SongTimelineEditor(QDialog):
             return
         self._previewing_preset_id = None
         eid = self._preview_eid(pid)
-        if _is_builtin_overlay(pid):
+        if _is_visual_effect(pid):
+            engine = getattr(self.gui, '_viz_engine', None)
+            if engine is not None:
+                engine.stop_timeline_visual_effect(eid)
+        elif _is_builtin_overlay(pid):
             try:
                 _cancel_overlay_active(eid)
             except Exception as e:
@@ -3299,7 +3518,7 @@ class SongTimelineEditor(QDialog):
 
             if to_fire or to_stop:
                 gui = self.gui
-                def _dispatch(fire=to_fire, stop=to_stop, g=gui):
+                def _dispatch(fire=to_fire, stop=to_stop, g=gui, position=t):
                     for c in stop:
                         try:
                             _stop_clip(g, c, effect_id_prefix="stl_prev")
@@ -3307,7 +3526,7 @@ class SongTimelineEditor(QDialog):
                             print(f"[SongTimeline] preview _stop_clip failed: {e}")
                     for c in fire:
                         try:
-                            _fire_clip(g, c, effect_id_prefix="stl_prev")
+                            _fire_clip(g, c, effect_id_prefix="stl_prev", position=position)
                         except Exception as e:
                             print(f"[SongTimeline] preview _fire_clip failed: {e}")
                 QTimer.singleShot(0, _dispatch)
@@ -3454,6 +3673,13 @@ class SongTimelineEditor(QDialog):
             self.sp_overlay_pct.blockSignals(True)
             self.sp_overlay_pct.setValue(pct)
             self.sp_overlay_pct.blockSignals(False)
+        has_speed = _clip_supports_speed(clip)
+        self.lbl_speed.setVisible(has_speed)
+        self.sp_speed.setVisible(has_speed)
+        if has_speed:
+            self.sp_speed.blockSignals(True)
+            self.sp_speed.setValue(_clip_speed(clip))
+            self.sp_speed.blockSignals(False)
         self._refresh_lane_controls()
 
     def _set_inspector_enabled(self, on: bool, *, is_trigger: bool = False) -> None:
@@ -3464,6 +3690,7 @@ class SongTimelineEditor(QDialog):
             w.setEnabled(on and not is_trigger)
             w.setVisible(not is_trigger if on else True)
         self.sp_overlay_pct.setEnabled(on and not is_trigger)
+        self.sp_speed.setEnabled(on and not is_trigger)
 
     def _inspector_apply(self) -> None:
         c = self.canvas.selected_clip()
@@ -3477,6 +3704,9 @@ class SongTimelineEditor(QDialog):
             c.fade_out = self.sp_fout.value()
         if c.preset_id == _BUILTIN_OVERLAY_SET_PCT and not is_trigger:
             c.params['overlay_pct'] = float(self.sp_overlay_pct.value())
+        if _clip_supports_speed(c) and abs(_clip_speed(c) - self.sp_speed.value()) > 1e-6:
+            c.params['speed'] = float(self.sp_speed.value())
+            _update_running_clip_speed(self.gui, c)
         self.canvas._refresh_conflict_cache()
         self.canvas.update()
         self._mark_dirty()

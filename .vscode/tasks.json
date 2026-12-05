@@ -1,55 +1,44 @@
 {
-  "version": "2.0.0",
-  "tasks": [
-    {
-      "label": "Build TimelineEditor (PyInstaller onedir)",
-      "type": "shell",
-			"command": "${workspaceFolder}\\.venv\\Scripts\\pyinstaller.exe",
-      "args": [
-        "--noconsole",
-        "--onedir",
-        "--name",
-        "TimelineEditor",
-				"--icon",
-				"assets\\icon.ico",
-        "--add-data",
-        "timeline;timeline",
-        "--add-data",
-        "dmx_filter_config.json;.",
-        "--hidden-import",
-        "pythonosc.osc_message_builder",
-        "--hidden-import",
-        "pythonosc.osc_message",
-        "main.py"
-      ],
-      "problemMatcher": []
-    }
-  ]
-}{
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Write Build Info",
+			"label": "Build TimelineEditor (PyInstaller onedir)",
 			"type": "shell",
-			"command": "python",
+			"command": "powershell",
 			"args": [
-				"-c",
-				"import os, json, datetime; here=os.path.dirname(__file__); target=os.path.join(here,'timeline','build_info.json'); os.makedirs(os.path.dirname(target), exist_ok=True); info={'build_time': datetime.datetime.utcnow().isoformat()+'Z'}; open(target,'w',encoding='utf-8').write(json.dumps(info, indent=2)); print('Wrote', target)"
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\build_all.ps1"
 			],
-			"isBackground": false,
-			"problemMatcher": [],
-			"group": "build"
+			"problemMatcher": []
 		},
 		{
-			"label": "Write Build Info",
+			"label": "Build Versioned Installer Only",
 			"type": "shell",
-			"command": "python",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
 			"args": [
-				"tools\\write_build_info.py"
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-Command",
+				"$env:PYTHONIOENCODING='utf-8'; & '.\\.venv\\Scripts\\python.exe' '.\\tools\\write_build_info.py'; & 'C:\\Program Files (x86)\\Inno Setup 6\\ISCC.exe' '.\\installer.iss' /O'dist'; Get-ChildItem '.\\dist' -File | Where-Object { $_.Name -like 'LightingDesignSuite-Setup-*.exe' } | Sort-Object LastWriteTime -Descending | Select-Object -First 1 Name,FullName,LastWriteTime,Length | Format-List"
 			],
-			"isBackground": false,
-			"problemMatcher": [],
-			"group": "build"
+			"isBackground": false
+		},
+		{
+			"label": "Build Installer Only (Versioned)",
+			"type": "shell",
+			"command": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+			"args": [
+				"-NoProfile",
+				"-ExecutionPolicy",
+				"Bypass",
+				"-File",
+				"${workspaceFolder}\\scripts\\build_installer_only.ps1"
+			],
+			"isBackground": false
 		}
 	]
 }

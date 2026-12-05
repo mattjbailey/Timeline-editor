@@ -2726,19 +2726,38 @@ class _WordWrapButtonMixin:
         opt.text = ""                     # suppress built-in text draw
         sp.drawControl(QStyle.ControlElement.CE_PushButton, opt)
 
-        # 2. Draw text with word-wrap ourselves
-        font = QFont('Segoe UI', self._tile_font_size)
+        # 2. Draw text with word-wrap ourselves, fitted to the real button size
+        cr = QRect(8, 8, self.width() - 16, self.height() - 28)
+        key = (self.text(), cr.width(), cr.height(), self._tile_font_size)
+        if getattr(self, '_tile_fit_key', None) != key:
+            self._tile_fit_key = key
+            self._tile_fit = _fit_tile_text(self.text(), cr.width(), cr.height(),
+                                            self._tile_font_size if self._tile_font_size > 7 else 16)
+        size, flags = self._tile_fit
+        font = QFont('Segoe UI', size)
         font.setWeight(QFont.Weight.DemiBold)
-        font.setPixelSize(self._tile_font_size)
+        font.setPixelSize(size)
         sp.setFont(font)
         sp.setPen(opt.palette.buttonText().color())
-
-        # Content rect (inside padding): 8px left/right, 12px top, 20px bottom (accent)
-        cr = QRect(8, 8, self.width() - 16, self.height() - 28)
-        sp.drawText(cr,
-                    _Qt.AlignmentFlag.AlignCenter | _Qt.TextFlag.TextWordWrap,
-                    self.text())
+        sp.drawText(cr, _Qt.AlignmentFlag.AlignCenter | flags, self.text())
         sp.end()
+
+
+def _fit_tile_text(text: str, width: int, height: int, max_size: int, min_size: int = 7):
+    """Largest pixel size and wrap flag that fit *text* in width x height."""
+    from PyQt6.QtGui import QFont, QFontMetrics
+    from PyQt6.QtCore import Qt as _Qt, QRect
+
+    for wrap in (_Qt.TextFlag.TextWordWrap, _Qt.TextFlag.TextWrapAnywhere):
+        for size in range(max_size, min_size - 1, -1):
+            font = QFont('Segoe UI', size)
+            font.setWeight(QFont.Weight.DemiBold)
+            font.setPixelSize(size)
+            rect = QFontMetrics(font).boundingRect(
+                QRect(0, 0, max(1, width), 0), _Qt.AlignmentFlag.AlignCenter | wrap, text)
+            if rect.width() <= width and rect.height() <= height:
+                return size, wrap
+    return min_size, _Qt.TextFlag.TextWrapAnywhere
 
 
 class FlowLayout(QLayout):
@@ -12517,10 +12536,9 @@ class FixtureSequencePlayer(QObject):
             ordered_ids = seq.ordered_fixture_ids(members)
             id_map = {fixture.id: fixture for fixture in members}
             self._targets = [id_map[fid] for fid in ordered_ids if fid in id_map]
-            # Lead the wave with the authored source fixture so "Play on Group"
-            # starts in sync with "Play on Fixture" (first light on time, the
-            # rest follow with the per-light offset).
-            if source in self._targets:
+            # Lead with the source fixture only when no spatial order was chosen.
+            directional = seq.distribution in ("left_to_right", "right_to_left", "alternating")
+            if source in self._targets and not directional:
                 self._targets.remove(source)
                 self._targets.insert(0, source)
         else:
@@ -12854,6 +12872,7 @@ class LightingDesignerWindow(QMainWindow):
         # so the next user-initiated play is fresh.
         QTimer.singleShot(1000, self._start_sleep_wake_watchdog)
         QTimer.singleShot(1500, self._start_osc_receiver)
+        QTimer.singleShot(2000, self._start_web_remote_on_startup)
     
     def _setup_menu(self):
         """Setup the menu bar."""
@@ -22366,6 +22385,7 @@ class LightingDesignerWindow(QMainWindow):
         # Initialize navigation button states
         left_btn.setEnabled(False)  # Start on first tab
         right_btn.setEnabled(tabs.count() > 1)
+        update_tab_label(tabs.currentIndex())
         
         # Bottom buttons
         btn_layout = QHBoxLayout()
@@ -22384,7 +22404,18 @@ class LightingDesignerWindow(QMainWindow):
     
     def _get_all_effects_by_category(self):
         """Return all 500+ effects organized by tab and category."""
+        try:
+            from .pixel_show_effects import PIXEL_SHOW_EFFECTS
+        except ImportError:
+            from pixel_show_effects import PIXEL_SHOW_EFFECTS
+        pixel_looks = list(PIXEL_SHOW_EFFECTS.items())
         return {
+            'Pixel & Strobe FX': [
+                ('Shimmer & Texture', [(data[0], key, data[1]) for key, data in pixel_looks[:4]]),
+                ('Sweeps & Trails', [(data[0], key, data[1]) for key, data in pixel_looks[4:12]]),
+                ('Bursts & Ripples', [(data[0], key, data[1]) for key, data in pixel_looks[12:18]]),
+                ('Segmented Strobes', [(data[0], key, data[1]) for key, data in pixel_looks[18:]]),
+            ],
             "🎨 Colors": [
                 ("Basic Colors", [
                     ("White 100%", "static_white", "#ffffff"),
@@ -24820,6 +24851,22 @@ class LightingDesignerWindow(QMainWindow):
         Effect types follow patterns like: category_subcategory_modifier
         """
         
+        if effect_type.startswith('pixel_show_'):
+            try:
+                from .pixel_show_effects import PIXEL_SHOW_EFFECTS
+            except ImportError:
+                from pixel_show_effects import PIXEL_SHOW_EFFECTS
+            _, color, bpm, palette = PIXEL_SHOW_EFFECTS[effect_type]
+            effect.effect_type = effect_type
+            effect.color = color
+            effect.color_palette = list(palette)
+            effect.speed_bpm = bpm
+            effect.intensity = 100
+            effect.intensity_min = 0
+            effect.intensity_max = 100
+            effect.movement_pattern = 'none'
+            return effect
+
         # Color database for quick lookup
         colors = {
             # Basic
@@ -28774,6 +28821,25 @@ class LightingDesignerWindow(QMainWindow):
         hdr.addWidget(self._layer_name_edit, 1)
         fields_lay.addLayout(hdr)
 
+        timing_row = QHBoxLayout()
+        timing_row.addWidget(QLabel('Cycle:'))
+        self._layer_cycle_spin = QDoubleSpinBox()
+        self._layer_cycle_spin.setRange(0.0, 3600.0)
+        self._layer_cycle_spin.setDecimals(2)
+        self._layer_cycle_spin.setSuffix(' s')
+        self._layer_cycle_spin.setSpecialValueText('Use BPM')
+        self._layer_cycle_spin.setToolTip('Explicit animation cycle duration; zero uses the effect BPM')
+        self._layer_cycle_spin.valueChanged.connect(self._on_layer_field_changed)
+        timing_row.addWidget(self._layer_cycle_spin)
+        timing_row.addWidget(QLabel('Phase:'))
+        self._layer_phase_spin = QSpinBox()
+        self._layer_phase_spin.setRange(0, 359)
+        self._layer_phase_spin.setSuffix(' deg')
+        self._layer_phase_spin.setToolTip('Offset this layer within its animation cycle')
+        self._layer_phase_spin.valueChanged.connect(self._on_layer_field_changed)
+        timing_row.addWidget(self._layer_phase_spin)
+        fields_lay.addLayout(timing_row)
+
         # ════════════════════════════════════════════════════════════════════
         # STEP 1 — Select Target Group or Fixtures
         # ════════════════════════════════════════════════════════════════════
@@ -30172,6 +30238,8 @@ class LightingDesignerWindow(QMainWindow):
         self._layer_updating_ui = True
         try:
             # Speed (shared across effect / movement / dimmer / pixel)
+            self._layer_cycle_spin.setValue(layer.cycle_seconds)
+            self._layer_phase_spin.setValue(int(layer.phase_offset))
             self._layer_speed_spin.setValue(layer.speed_bpm)
             self._layer_pixel_speed_spin.setValue(layer.speed_bpm)
             self._layer_dimmer_speed.setValue(layer.speed_bpm)
@@ -30320,6 +30388,8 @@ class LightingDesignerWindow(QMainWindow):
                 btn.setChecked(k == etype_name)
 
             # Speed / direction
+            self._layer_cycle_spin.setValue(layer.cycle_seconds)
+            self._layer_phase_spin.setValue(int(layer.phase_offset))
             self._layer_speed_spin.setValue(layer.speed_bpm)
             self._layer_pixel_speed_spin.setValue(layer.speed_bpm)
             dir_map = {"forward": "Forward", "reverse": "Reverse", "bounce": "Bounce", "random": "Random"}
@@ -30693,6 +30763,8 @@ class LightingDesignerWindow(QMainWindow):
         layer.rainbow_colors = self._layer_rainbow_cb.isChecked()
 
         # Speed / direction
+        layer.cycle_seconds = self._layer_cycle_spin.value()
+        layer.phase_offset = self._layer_phase_spin.value()
         if active == 'pixel':
             layer.speed_bpm = self._layer_pixel_speed_spin.value()
         else:
@@ -32027,10 +32099,13 @@ class LightingDesignerWindow(QMainWindow):
         # group fader, cue, or quick-effect outputs that also live in
         # _active_effects).
         all_layer_ids = {l.id for l in self._effect_layers}
+        all_layer_ids.update(getattr(self, '_layer_preview_effect_ids', set()))
         stale_ids = [eid for eid in list(engine._active_effects.keys())
                      if eid in all_layer_ids and eid not in desired_ids]
         for eid in stale_ids:
             engine.stop_effect_htp(eid, skip_blackout=True)
+
+        self._layer_preview_effect_ids = desired_ids
 
         # Make sure merge loop is running if we have active effects
         if engine._active_effects:
@@ -32038,6 +32113,9 @@ class LightingDesignerWindow(QMainWindow):
 
     def _stop_layer_stack(self):
         """Stop all HTP effects."""
+        timer = getattr(self, '_layer_preview_timer', None)
+        if timer is not None:
+            timer.stop()
         engine = getattr(self, 'effect_engine', None)
         if engine:
             engine.stop_all_effects_htp()
@@ -34451,6 +34529,9 @@ class LightingDesignerWindow(QMainWindow):
         
         # Effect type
         idx = self.effect_type_combo.findText(effect_type_to_display(effect.effect_type))
+        if idx < 0 and effect.effect_type.startswith('pixel_show_'):
+            self.effect_type_combo.addItem(effect_type_to_display(effect.effect_type))
+            idx = self.effect_type_combo.count() - 1
         if idx >= 0:
             self.effect_type_combo.setCurrentIndex(idx)
         
@@ -34587,6 +34668,9 @@ class LightingDesignerWindow(QMainWindow):
         
         # Effect type - CRITICAL for rainbow effects
         idx = self.effect_type_combo.findText(effect_type_to_display(effect.effect_type))
+        if idx < 0 and effect.effect_type.startswith('pixel_show_'):
+            self.effect_type_combo.addItem(effect_type_to_display(effect.effect_type))
+            idx = self.effect_type_combo.count() - 1
         if idx >= 0:
             self.effect_type_combo.setCurrentIndex(idx)
         
@@ -36444,6 +36528,9 @@ class LightingDesignerWindow(QMainWindow):
         def create_tile_button(name: str, preset_color: str, is_selected: bool, is_off: bool = False, btn_preset_id: str = None) -> QPushButton:
             btn = DraggableExecuteButton(name)
             btn.setFixedSize(tile_width, tile_height)
+            btn.setProperty('execute_page_id', page.id)
+            state = getattr(self, '_shortcut_page_states', {}).get(page.id, {})
+            is_selected = state.get('preset_id', '__OFF__') == (btn_preset_id or '__OFF__')
             btn.drag_preset_id = btn_preset_id if btn_preset_id else ('__OFF__' if is_off else None)
             
             font_size = _calc_tile_font_size(name, tile_width, tile_height)
@@ -36468,9 +36555,9 @@ class LightingDesignerWindow(QMainWindow):
             if is_selected:
                 border_style = "border: 3px solid #00ff00;"
             elif has_midi:
-                border_style = "border: 2px solid #888888;"
+                border_style = "border: 3px solid #888888;"
             else:
-                border_style = "border: 1px solid #4d4d4d;"
+                border_style = "border: 3px solid #4d4d4d;"
             
             btn.setStyleSheet(f"""
                 QPushButton {{
@@ -36492,7 +36579,7 @@ class LightingDesignerWindow(QMainWindow):
                         stop:0.85 #454545,
                         stop:0.86 {accent_color},
                         stop:1 {accent_color});
-                    border: 2px solid {accent_color};
+                    border: 3px solid {accent_color};
                 }}
                 QPushButton:pressed {{
                     background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
@@ -36513,7 +36600,7 @@ class LightingDesignerWindow(QMainWindow):
         # OFF button first
         is_off_selected = active_preset_id == "__OFF__"
         off_btn = create_tile_button("OFF", "#666666", is_off_selected, is_off=True)
-        off_btn.clicked.connect(self._execute_off)
+        off_btn.clicked.connect(lambda checked=False, page_id=page.id: self._execute_off(page_id))
         off_btn.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
         off_btn.customContextMenuRequested.connect(lambda pos, b=off_btn: self._show_off_button_context_menu(pos, b))
         if is_main:
@@ -36566,7 +36653,7 @@ class LightingDesignerWindow(QMainWindow):
             is_selected = active_preset_id == preset.id
             
             btn = create_tile_button(preset.name, color, is_selected, btn_preset_id=preset.id)
-            btn.clicked.connect(lambda checked=False, p=preset: self._exec_on_button_click(p))
+            btn.clicked.connect(lambda checked=False, p=preset, page_id=page.id: self._exec_on_button_click(p, page_id))
             btn.setContextMenuPolicy(Qt.ContextMenuPolicy.CustomContextMenu)
             btn.customContextMenuRequested.connect(lambda pos, p=preset, b=btn, pg=page: self._show_execute_preset_context_menu(pos, p, b, pg))
             
@@ -36620,7 +36707,7 @@ class LightingDesignerWindow(QMainWindow):
         menu.exec(tab_bar.mapToGlobal(pos))
     
     # -- Play All on execute page ----------------------------------------
-    def _exec_on_button_click(self, preset):
+    def _exec_on_button_click(self, preset, page_id=None):
         """Handle preset button click — Ctrl+click toggles multi-select, plain click plays."""
         modifiers = QApplication.keyboardModifiers()
         if modifiers & Qt.KeyboardModifier.ControlModifier:
@@ -36637,7 +36724,7 @@ class LightingDesignerWindow(QMainWindow):
         if hasattr(self, '_exec_selected_preset_ids'):
             self._exec_selected_preset_ids.clear()
             self._exec_refresh_select_borders()
-        self._execute_preset(preset)
+        self._execute_preset(preset, page_id=page_id)
 
     def _create_fixture_sequence(self):
         """Create and save a named group-targeted fixture sequence."""
@@ -37069,6 +37156,7 @@ class LightingDesignerWindow(QMainWindow):
         def create_tile_button(name: str, preset_color: str, is_selected: bool, is_off: bool = False, btn_preset_id: str = None) -> QPushButton:
             btn = LeftClickButton(name)
             btn.setFixedSize(tile_width, tile_height)
+            btn.setProperty('execute_page_id', '__default__')
             
             font_size = _calc_tile_font_size(name, tile_width, tile_height)
             
@@ -37196,6 +37284,10 @@ class LightingDesignerWindow(QMainWindow):
                 return  # Button was deleted
             
             is_selected = (btn_id == preset_id)
+            if hasattr(self, '_shortcut_page_states'):
+                page_id = btn.property('execute_page_id') or '__default__'
+                state = self._shortcut_page_states.get(page_id, {})
+                is_selected = btn_id == state.get('preset_id', '__OFF__')
             is_off = (btn_id == "__OFF__")
             
             if is_off:
@@ -37215,9 +37307,9 @@ class LightingDesignerWindow(QMainWindow):
             if is_selected:
                 border_style = "border: 3px solid #00ff00;"
             elif has_midi:
-                border_style = "border: 2px solid #888888;"  # Gray for MIDI mapped
+                border_style = "border: 3px solid #888888;"  # Gray for MIDI mapped
             else:
-                border_style = "border: 1px solid #4d4d4d;"
+                border_style = "border: 3px solid #4d4d4d;"
             
             # Get current font size from button text length
             text_len = len(btn.text())
@@ -37305,6 +37397,12 @@ class LightingDesignerWindow(QMainWindow):
     
     def _start_gui_blink(self, preset_id: str):
         """Start blinking the GUI execute button for the active preset."""
+        if hasattr(self, '_shortcut_page_states'):
+            if not self._gui_blink_timer:
+                self._gui_blink_timer = QTimer(self)
+                self._gui_blink_timer.timeout.connect(self._gui_blink_tick)
+                self._gui_blink_timer.start(300)
+            return
         # Stop any existing blink first
         self._stop_gui_blink()
         
@@ -37338,6 +37436,25 @@ class LightingDesignerWindow(QMainWindow):
     
     def _gui_blink_tick(self):
         """Timer callback to toggle the GUI button blink state."""
+        if hasattr(self, '_shortcut_page_states'):
+            import re
+            self._gui_blink_state = not self._gui_blink_state
+            roots = [getattr(self, 'execute_page_tabs', None)]
+            roots.extend(win for name, win in getattr(self, '_detached_windows', {}).items()
+                         if name == 'PRESET\nSHORTCUTS')
+            for root in roots:
+                if root is None:
+                    continue
+                for btn in root.findChildren(QPushButton):
+                    page_id = btn.property('execute_page_id') or '__default__'
+                    state = self._shortcut_page_states.get(page_id)
+                    if state and btn.property('preset_id') == state['preset_id'] and btn.isVisible():
+                        color = '#00ff00' if self._gui_blink_state else '#116611'
+                        style = re.sub(r'border:\s*\d+px solid #[0-9a-fA-F]{6};',
+                                       f'border: 3px solid {color};', btn.styleSheet())
+                        if style != btn.styleSheet():
+                            btn.setStyleSheet(style)
+            return
         if not self._gui_blink_preset_id:
             return
         
@@ -37476,25 +37593,22 @@ class LightingDesignerWindow(QMainWindow):
         
         # Page management options (only if page system is enabled)
         if page is not None:
-            # Move to another page
-            if len(self.project.execute_pages) > 1:
-                move_menu = menu.addMenu("📋 Move to Page")
+            other_pages = [p for p in self.project.execute_pages if p.id != page.id]
+            if other_pages:
+                move_menu = menu.addMenu("📋 Send to Tab")
                 move_menu.setStyleSheet(self._get_touch_menu_stylesheet())
-                for other_page in self.project.execute_pages:
-                    if other_page.id != page.id:
-                        move_action = move_menu.addAction(other_page.name)
-                        move_action.triggered.connect(lambda checked=False, op=other_page: self._move_preset_to_page(preset.id, page, op))
-            
-            # Copy to another page
-            copy_menu = menu.addMenu("📑 Copy to Page")
-            copy_menu.setStyleSheet(self._get_touch_menu_stylesheet())
-            for other_page in self.project.execute_pages:
-                if other_page.id != page.id:
+                for other_page in other_pages:
+                    move_action = move_menu.addAction(other_page.name)
+                    move_action.triggered.connect(lambda checked=False, op=other_page: self._move_preset_to_page(preset.id, page, op))
+
+                copy_menu = menu.addMenu("📑 Copy to Tab")
+                copy_menu.setStyleSheet(self._get_touch_menu_stylesheet())
+                for other_page in other_pages:
                     copy_action = copy_menu.addAction(other_page.name)
                     copy_action.triggered.connect(lambda checked=False, op=other_page: self._copy_preset_to_page(preset.id, op))
             
             # Remove from this page (but don't delete preset)
-            remove_action = menu.addAction("➖ Remove from Page")
+            remove_action = menu.addAction("➖ Remove from Tab")
             remove_action.triggered.connect(lambda: self._remove_preset_from_page(preset.id, page))
             
             menu.addSeparator()
@@ -38090,8 +38204,96 @@ class LightingDesignerWindow(QMainWindow):
                 self._active_execute_preset_id = None
             self.statusBar().showMessage(f"Deleted '{preset.name}'. Press Ctrl+Z to undo.", 10000)
     
-    def _execute_preset(self, preset):
+    def _shortcut_page_id(self, preset=None):
+        sender = self.sender()
+        if isinstance(sender, QPushButton):
+            page_id = sender.property('execute_page_id')
+            if page_id:
+                return page_id
+        pages = getattr(self.project, 'execute_pages', [])
+        tabs = getattr(self, 'execute_page_tabs', None)
+        index = tabs.currentIndex() if tabs is not None else 0
+        if 0 <= index < len(pages):
+            page = pages[index]
+            if preset is None or preset.id in page.preset_ids:
+                return page.id
+        if preset is not None:
+            for page in pages:
+                if preset.id in page.preset_ids:
+                    return page.id
+        return '__default__'
+
+    def _stop_shortcut_page(self, page_id):
+        states = getattr(self, '_shortcut_page_states', {})
+        state = states.pop(page_id, None)
+        if state:
+            self._shortcut_page_stopping = True
+            try:
+                for effect_id in state['effect_ids']:
+                    self.effect_engine.stop_effect_htp(effect_id, skip_blackout=True)
+            finally:
+                self._shortcut_page_stopping = False
+        self.effect_engine._execute_mode = bool(states)
+
+    def _stop_create_preview_for_shortcut(self):
+        timer = getattr(self, '_layer_preview_timer', None)
+        if timer is not None:
+            timer.stop()
+        engine = self.effect_engine
+        preview_ids = set(getattr(self, '_layer_preview_effect_ids', set()))
+        preview_ids.update(layer.id for layer in getattr(self, '_effect_layers', []))
+        self._shortcut_page_stopping = True
+        try:
+            for effect_id in preview_ids:
+                if effect_id in engine._active_effects:
+                    engine.stop_effect_htp(effect_id, skip_blackout=True)
+            thread = getattr(engine, '_thread', None)
+            if ((thread is not None and thread.is_alive())
+                    or (engine._running and not engine._active_effects)):
+                fader_level = getattr(engine, '_fader_level', 1.0)
+                engine.stop_effect(blackout=not bool(engine._active_effects), send_home=False)
+                engine._fader_level = fader_level
+        finally:
+            self._shortcut_page_stopping = False
+        self._layer_preview_effect_ids = set()
+
+    def _play_shortcut_page(self, preset, page_id):
+        self._stop_default_look_if_active()
+        self._release_overlay_claims_for_effect()
+        self._stop_create_preview_for_shortcut()
+        engine = self.effect_engine
+        self._stop_shortcut_page(page_id)
+        if not hasattr(self, '_shortcut_page_states'):
+            self._shortcut_page_states = {}
+        effects = []
+        for index, data in enumerate(getattr(preset, 'layers', None) or []):
+            layer = EffectLayer.from_dict(data)
+            if layer.enabled:
+                params = layer.to_effect_params()
+                params.stack_order = index
+                effects.append((f'shortcut:{page_id}:{index}', params))
+        if not getattr(preset, 'layers', None):
+            effects.append((f'shortcut:{page_id}:preset', self._build_effect_from_preset(preset)))
+        self._shortcut_page_states[page_id] = {
+            'preset_id': preset.id, 'effect_ids': [effect_id for effect_id, _ in effects]
+        }
+        engine._execute_mode = True
+        for effect_id, params in effects:
+            engine.start_effect_htp(effect_id, params)
+        self._current_effect = effects[-1][1] if effects else None
+        if self._current_effect is not None:
+            import copy
+            self._original_effect = copy.deepcopy(self._current_effect)
+        self._update_execute_button_selection(preset.id)
+        self._start_gui_blink(preset.id)
+        if self._current_effect is not None:
+            self._sync_refine_controls_from_effect(self._current_effect)
+
+    def _execute_preset(self, preset, page_id=None):
         """Execute a preset - start the effect immediately."""
+        self._play_shortcut_page(preset, page_id or self._shortcut_page_id(preset))
+
+    def _execute_preset_legacy(self, preset):
         print(f"[Execute] Running preset: {preset.name}")
         print(f"[Execute] Preset movement_pattern: {getattr(preset, 'movement_pattern', 'NOT SET')}")
 
@@ -38475,8 +38677,19 @@ class LightingDesignerWindow(QMainWindow):
             self._pan_tilt_speed_restore_timer.start(6000)
             print(f"[Execute] Will restore pan/tilt speeds in 6 seconds")
     
-    def _execute_off(self):
+    def _execute_off(self, page_id=None):
         """Stop button-triggered effects. If a fader is up, restart its effect."""
+        if hasattr(self, '_shortcut_page_states'):
+            page_id = page_id or self._shortcut_page_id()
+            self._stop_shortcut_page(page_id)
+            pages = getattr(self.project, 'execute_pages', [])
+            if not pages or page_id in ('__default__', pages[0].id):
+                # Sequence tiles live on the first execute page.
+                self._stop_all_fixture_sequences(restore=True)
+            self._update_execute_button_selection('__OFF__')
+            if not self._shortcut_page_states:
+                self._stop_gui_blink()
+            return
         print("[Execute] OFF - stopping current effect")
         
         # Stop Play All cycling if active (both exec and viz)
@@ -38684,6 +38897,10 @@ class LightingDesignerWindow(QMainWindow):
             effect: EffectParameters if started, None if stopped
         """
         print(f"[EffectCallback] Effect {action}")
+        if getattr(self, '_shortcut_page_stopping', False):
+            return
+        if action == 'stopped' and not self.effect_engine._active_effects:
+            getattr(self, '_shortcut_page_states', {}).clear()
         if action == "started":
             # Effect started - could update selection if needed, but typically
             # the preset button was already pressed to start it
@@ -45613,6 +45830,9 @@ class LightingDesignerWindow(QMainWindow):
         self.effect_speed_label.setText(f"{multiplier:.2f}x")
         # Apply to effect engine
         self.effect_engine.global_speed_multiplier = multiplier
+        visualizer = getattr(self, '_viz_engine', None)
+        if visualizer is not None:
+            visualizer._effect_speed_multiplier = multiplier
         
         # Sync to all faders board speed sliders
         for slider, label in self._all_faders_board_speed_sliders:
@@ -46464,13 +46684,13 @@ class LightingDesignerWindow(QMainWindow):
     def _handle_visualizer_fader(self, fader_id: str, viz_item_id: str, value: int):
         """Handle a fader assigned to a visualizer item.
 
-        When the fader rises above a small threshold the visualizer item starts
-        playing.  The fader level (0-100 %) is forwarded to the engine as a
-        brightness multiplier so the video / effect fades up smoothly with the
-        fader.  Dropping the fader to 0 stops playback.
+        Fade mode controls brightness/audio, Speed mode controls generated
+        visual timing at full brightness, and Fade+Speed combines both.
         """
         threshold = 2
         fader_level = value / 100.0
+        mode = self.app_settings.get('fader_modes', {}).get(fader_id, 'fade')
+        speed_multiplier = 0.25 + (fader_level * 2.75)
 
         if not hasattr(self, '_viz_fader_states'):
             self._viz_fader_states = {}
@@ -46498,18 +46718,24 @@ class LightingDesignerWindow(QMainWindow):
             # Fader-triggered videos: only honour 'repeat' mode (loop).
             # Never use continuous mode — fader videos play once then stop,
             # unless the user explicitly set repeat mode.
-            mode = getattr(self, '_viz_playback_mode', 'stop')
-            viz_item.loop = (mode == 'repeat')
+            playback_mode = getattr(self, '_viz_playback_mode', 'stop')
+            viz_item.loop = (playback_mode == 'repeat')
 
             # Set initial brightness level BEFORE play so first frames are dimmed
             engine = getattr(self, '_viz_engine', None)
             if engine:
-                engine._fader_level = fader_level
+                if mode in ('speed', 'fade_and_speed'):
+                    engine._fader_speed_multiplier = speed_multiplier
+                else:
+                    engine._fader_speed_multiplier = 1.0
+                if mode in ('fade', 'fade_and_speed'):
+                    engine._fader_level = fader_level
+                    self._apply_visualizer_audio_volume(fader_level)
+                else:
+                    engine._fader_level = 1.0
+                    self._apply_visualizer_audio_volume(1.0)
 
             _play_item(self, viz_item)
-
-            # Set initial audio volume using both the fader and global video volume.
-            self._apply_visualizer_audio_volume(fader_level)
 
             state['active'] = True
             print(f"[Visualizer Fader] {fader_id} started: {viz_item.name} at {value}%")
@@ -46521,12 +46747,19 @@ class LightingDesignerWindow(QMainWindow):
             print(f"[Visualizer Fader] {fader_id} stopped")
 
         elif state['active'] and value > threshold:
-            # Fader moving while active — update brightness level and audio volume
+            # Fader moving while active — update the selected control behavior
             engine = getattr(self, '_viz_engine', None)
             if engine:
-                engine._fader_level = fader_level
-                # Fade audio volume with the fader
-                self._apply_visualizer_audio_volume(fader_level)
+                if mode in ('speed', 'fade_and_speed'):
+                    engine._fader_speed_multiplier = speed_multiplier
+                else:
+                    engine._fader_speed_multiplier = 1.0
+                if mode in ('fade', 'fade_and_speed'):
+                    engine._fader_level = fader_level
+                    self._apply_visualizer_audio_volume(fader_level)
+                else:
+                    engine._fader_level = 1.0
+                    self._apply_visualizer_audio_volume(1.0)
 
     def _crossfade_down_other_viz_faders(self, active_fader_id: str):
         """Bring all other active visualizer faders to 0 so only one video plays."""
@@ -46587,6 +46820,7 @@ class LightingDesignerWindow(QMainWindow):
         engine = getattr(self, '_viz_engine', None)
         if engine:
             engine._fader_level = 1.0
+            engine._fader_speed_multiplier = 1.0
 
     def _find_viz_item(self, viz_item_id: str):
         """Find a VisualizerItem by ID from the project."""
@@ -46874,24 +47108,42 @@ class LightingDesignerWindow(QMainWindow):
             fade_speed_action = menu.addAction(f"{'✓' if current_mode == 'fade_and_speed' else '○'} Fade and Speed")
             fade_speed_action.triggered.connect(lambda: self._set_fader_mode(fader_id, 'fade_and_speed'))
         else:
-            # Check for position assignment
-            pos_assignments = self.app_settings.get('fader_position_assignments', {})
-            assigned_positions = pos_assignments.get(fader_id, [])
-            
-            if assigned_positions:
-                pos_names = []
-                for pid in assigned_positions:
-                    p = self.project.get_position_preset_by_id(pid)
-                    if p:
-                        pos_names.append(p.name)
-                assigned_action = menu.addAction(f"📍 Positions: {', '.join(pos_names)}")
+            viz_assignments = self.app_settings.get('fader_visualizer_assignments', {})
+            if viz_assignments.get(fader_id):
+                viz_item = next((item for item in getattr(self.project, '_visualizer_items', [])
+                                 if item.id == viz_assignments[fader_id]), None)
+                viz_name = viz_item.name if viz_item is not None else 'Visualizer'
+                assigned_action = menu.addAction(f"🎬 Visualizer: {viz_name}")
                 assigned_action.setEnabled(False)
                 menu.addSeparator()
-                clear_pos_action = menu.addAction("❌ Clear Position Assignment")
-                clear_pos_action.triggered.connect(lambda: self._clear_fader_position_assignment(fader_id))
+
+                fader_modes = self.app_settings.get('fader_modes', {})
+                current_mode = fader_modes.get(fader_id, 'fade')
+                fade_action = menu.addAction(f"{'✓' if current_mode == 'fade' else '○'} Fade (brightness)")
+                fade_action.triggered.connect(lambda: self._set_fader_mode(fader_id, 'fade'))
+                speed_action = menu.addAction(f"{'✓' if current_mode == 'speed' else '○'} Speed (full brightness)")
+                speed_action.triggered.connect(lambda: self._set_fader_mode(fader_id, 'speed'))
+                fade_speed_action = menu.addAction(f"{'✓' if current_mode == 'fade_and_speed' else '○'} Fade and Speed")
+                fade_speed_action.triggered.connect(lambda: self._set_fader_mode(fader_id, 'fade_and_speed'))
             else:
-                assign_action = menu.addAction("⚡ Assign to Execution Button...")
-                assign_action.triggered.connect(lambda: self._show_fader_execution_assignment_dialog(fader_id, fader_name))
+                # Check for position assignment
+                pos_assignments = self.app_settings.get('fader_position_assignments', {})
+                assigned_positions = pos_assignments.get(fader_id, [])
+
+                if assigned_positions:
+                    pos_names = []
+                    for pid in assigned_positions:
+                        p = self.project.get_position_preset_by_id(pid)
+                        if p:
+                            pos_names.append(p.name)
+                    assigned_action = menu.addAction(f"📍 Positions: {', '.join(pos_names)}")
+                    assigned_action.setEnabled(False)
+                    menu.addSeparator()
+                    clear_pos_action = menu.addAction("❌ Clear Position Assignment")
+                    clear_pos_action.triggered.connect(lambda: self._clear_fader_position_assignment(fader_id))
+                else:
+                    assign_action = menu.addAction("⚡ Assign to Execution Button...")
+                    assign_action.triggered.connect(lambda: self._show_fader_execution_assignment_dialog(fader_id, fader_name))
         
         menu.addSeparator()
         
@@ -47613,7 +47865,12 @@ class LightingDesignerWindow(QMainWindow):
         if fader_id:
             viz_assignments = self.app_settings.get('fader_visualizer_assignments', {})
             if viz_assignments.get(fader_id):
-                base = "V"
+                if mode == 'speed':
+                    base = "V,S"
+                elif mode == 'fade_and_speed':
+                    base = "V,F,S"
+                else:
+                    base = "V,F"
                 if self._fader_has_shortcut_output(fader_id):
                     base += ",O"
                 return base
@@ -52372,6 +52629,13 @@ class LightingDesignerWindow(QMainWindow):
             btn.clicked.connect(self._lock_now)
             self._lock_status_button = btn
             self.statusBar().addPermanentWidget(btn)
+            remote_btn = QPushButton('Remote QR')
+            remote_btn.setToolTip('Enable Web Remote and show its connection QR code')
+            remote_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            remote_btn.setStyleSheet(btn.styleSheet())
+            remote_btn.clicked.connect(self._open_web_remote)
+            self._remote_status_button = remote_btn
+            self.statusBar().addPermanentWidget(remote_btn)
         except Exception as e:
             print(f"[LOCK] Could not add lock status button: {e}")
 
@@ -52403,7 +52667,25 @@ class LightingDesignerWindow(QMainWindow):
 
     # ── Web Remote ──────────────────────────────────────────────────────────
 
-    def _toggle_web_remote(self):
+    def _open_web_remote(self):
+        srv = getattr(self, '_web_remote_server', None)
+        if srv is None or not srv.is_running:
+            self._toggle_web_remote()
+            return
+        try:
+            from .web_remote import _local_ip
+        except ImportError:
+            from web_remote import _local_ip
+        self._show_web_remote_qr_dialog(f'http://{_local_ip()}:{srv.port}')
+
+    def _start_web_remote_on_startup(self):
+        if not self.app_settings.get('web_remote_enabled', True):
+            return
+        srv = getattr(self, '_web_remote_server', None)
+        if srv is None or not srv.is_running:
+            self._toggle_web_remote(show_qr=False, persist=False)
+
+    def _toggle_web_remote(self, checked=False, *, show_qr=True, persist=True):
         """Start or stop the mobile web remote server."""
         try:
             try:
@@ -52423,10 +52705,16 @@ class LightingDesignerWindow(QMainWindow):
             srv.stop()
             self._web_remote_action.setText("📱 Web Remote: Start")
             self._hide_web_remote_qr()
+            if persist:
+                self.app_settings['web_remote_enabled'] = False
+                self._save_app_settings()
         else:
             port = int(self.app_settings.get("web_remote_port", WebRemoteServer.DEFAULT_PORT))
             if srv.start(port):
                 self._web_remote_action.setText("📱 Web Remote: Stop")
+                if persist:
+                    self.app_settings['web_remote_enabled'] = True
+                    self._save_app_settings()
                 try:
                     try:
                         from .web_remote import _local_ip
@@ -52436,7 +52724,8 @@ class LightingDesignerWindow(QMainWindow):
                 except Exception:
                     ip = "your-pc-ip"
                 url = f"http://{ip}:{port}"
-                self._show_web_remote_qr_dialog(url)
+                if show_qr:
+                    self._show_web_remote_qr_dialog(url)
 
     def _on_web_remote_status(self, message: str):
         """Show web remote status in the status bar if available."""

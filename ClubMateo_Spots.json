@@ -1,0 +1,182 @@
+{
+  "manufacturer": "ClubMateo",
+  "name": "Spots",
+  "category": "Moving Head",
+  "modes": [
+    {
+      "name": "12ch",
+      "channels": [
+        {
+          "name": "Pan",
+          "type": "pan",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Pan Fine",
+          "type": "pan_fine",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Tilt",
+          "type": "tilt",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Tilt Fine",
+          "type": "tilt_fine",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Pan Tilt Speed",
+          "type": "pan_tilt_speed",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Shutter",
+          "type": "shutter",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Strobe Speed",
+          "type": "strobe",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Color Wheel",
+          "type": "color_wheel",
+          "default": 0,
+          "color_wheel_colors": [
+            {
+              "name": "White",
+              "value": 0,
+              "color": "#ffffff"
+            },
+            {
+              "name": "Red",
+              "value": 17,
+              "color": "#ff0000"
+            },
+            {
+              "name": "Blue",
+              "value": 53,
+              "color": "#0000ff"
+            },
+            {
+              "name": "Yellow",
+              "value": 35,
+              "color": "#ffff00"
+            },
+            {
+              "name": "Green",
+              "value": 42,
+              "color": "#00ff00"
+            },
+            {
+              "name": "Orange",
+              "value": 29,
+              "color": "#ff8c00"
+            },
+            {
+              "name": "Cyan",
+              "value": 72,
+              "color": "#00ffff"
+            },
+            {
+              "name": "Magenta",
+              "value": 67,
+              "color": "#ff00ff"
+            }
+          ],
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Gobo",
+          "type": "gobo",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": [
+            {
+              "name": "Gobo 1",
+              "value": 0
+            },
+            {
+              "name": "Gobo 2",
+              "value": 20
+            },
+            {
+              "name": "Gobo 3",
+              "value": 40
+            },
+            {
+              "name": "Gobo 4",
+              "value": 60
+            },
+            {
+              "name": "Gobo 5",
+              "value": 80
+            },
+            {
+              "name": "Gobo 6",
+              "value": 100
+            }
+          ]
+        },
+        {
+          "name": "Prism and Roate Speed",
+          "type": "prism",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "Auto Modes",
+          "type": "disabled",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        },
+        {
+          "name": "NA",
+          "type": "disabled",
+          "default": 0,
+          "color_wheel_colors": null,
+          "effect_values": null,
+          "gobo_slots": null
+        }
+      ]
+    }
+  ],
+  "ofl_key": null,
+  "is_custom": true,
+  "is_pixel_fixture": false,
+  "pixel_rows": 1,
+  "pixel_columns": 1,
+  "channels_per_pixel": 3,
+  "pixel_channel_offset": 0,
+  "pixel_channel_table": []
+}

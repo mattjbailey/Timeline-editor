@@ -2484,6 +2484,8 @@ class VisualizerEngine(QObject):
         # running (audio + decoder) and the effect renders over it.
         self._song_layer_item: VisualizerItem | None = None
         self._effect_overlay_item: VisualizerItem | None = None
+        self._timeline_visual_effects: dict = {}
+        self._timeline_visual_only = False
 
         self._ndi_receiver = None  # NDIReceiver for live input
         self._usb_receiver = None   # USBCaptureReceiver for HDMI/USB input
@@ -2521,6 +2523,9 @@ class VisualizerEngine(QObject):
         # item is assigned to a fader, the GUI sets this so the render
         # pipeline dims the output proportionally.
         self._fader_level: float = 1.0
+        self._effect_speed_multiplier = getattr(getattr(parent, 'effect_engine', None), 'global_speed_multiplier', 1.0)
+        self._fader_speed_multiplier = 1.0
+        self._visual_effect_clocks: dict = {}
 
         # Canvases
 
@@ -3398,6 +3403,44 @@ class VisualizerEngine(QObject):
                 item.proxy_path = proxy
                 _viz_log(f"[VizEngine] Background proxy ready for next play: {proxy}")
 
+    def start_timeline_visual_effect(self, effect_id: str, item: VisualizerItem,
+                                     offset: float = 0.0) -> None:
+        effect = create_effect(item.effect_type)
+        if effect is None:
+            raise ValueError(f'Unknown visual effect: {item.effect_type}')
+        self._timeline_visual_effects.pop(effect_id, None)
+        self._timeline_visual_effects[effect_id] = (item, effect, time.monotonic() - max(0.0, offset))
+        canvas = getattr(self, '_preview_canvas', None)
+        if canvas is not None and hasattr(canvas, 'clear_status'):
+            canvas.clear_status()
+        if not self._playing:
+            self._timeline_visual_only = True
+            self._playing = True
+            self._paused = False
+            self._start_time = time.time()
+            self._rt_last_t = None
+            self._ndi_keepalive_timer.stop()
+            self._render_timer.start(1000 // max(1, self._target_fps))
+
+    def stop_timeline_visual_effect(self, effect_id: str) -> None:
+        self._timeline_visual_effects.pop(effect_id, None)
+        if self._timeline_visual_effects:
+            return
+        if self._timeline_visual_only:
+            self._timeline_visual_only = False
+            self._playing = False
+            self._render_timer.stop()
+            self._start_time = 0.0
+        else:
+            source_type = getattr(getattr(self, '_active_item', None), 'source_type', '')
+            if source_type != 'audio' or getattr(self, '_active_effect', None) is not None:
+                return
+        black = QImage(self._render_width, self._render_height, QImage.Format.Format_RGB32)
+        black.fill(QColor(0, 0, 0))
+        self._distribute_frame(black)
+        if not self._playing and self.ndi_active:
+            self._ndi_keepalive_timer.start(1000 // max(1, self._target_fps))
+
     def clear_effect(self) -> None:
         """Stop the effect overlay and return to displaying the song."""
         if self._effect_overlay_item is None:
@@ -3445,6 +3488,8 @@ class VisualizerEngine(QObject):
         self._playing = False
 
         self._active_item = None
+        self._timeline_visual_effects.clear()
+        self._timeline_visual_only = False
 
         # Clear overlay state
         had_overlay = self._effect_overlay_item is not None
@@ -3606,6 +3651,16 @@ class VisualizerEngine(QObject):
                     pos = t % dur
                 self.position_changed.emit(pos, dur)
 
+        if (self._active_item is not None and self._active_item.source_type == 'audio'
+                and not self._active_item.loop and not getattr(self, '_finished_emitted', False)):
+            duration = self.get_duration()
+            if duration > 0 and t >= duration:
+                self._finished_emitted = True
+                finished_id = self._active_item.id
+                self.stop()
+                QTimer.singleShot(0, lambda fid=finished_id: self.playback_finished.emit(fid))
+                return
+
 
 
         if self._ndi_receiver is not None:
@@ -3716,7 +3771,7 @@ class VisualizerEngine(QObject):
             # Without this guard, _render_effect() returns a black QImage
             # (because _active_effect is None) and overwrites the decoded
             # video frame, making the canvas permanently black.
-            if self._active_effect is not None:
+            if self._active_effect is not None or self._timeline_visual_effects:
                 try:
                     effect_overlay = self._render_effect(t)
                     if effect_overlay is not None:
@@ -3727,7 +3782,7 @@ class VisualizerEngine(QObject):
                         print(f"[VizEngine] Effect render error: {_eff_err}")
                         _tb.print_exc()
 
-        elif self._active_effect and self._active_item:
+        elif (self._active_effect and self._active_item) or self._timeline_visual_effects:
 
             # Pure generated-effect item (no video decoder) — render the
             # effect as the full frame.
@@ -3772,6 +3827,10 @@ class VisualizerEngine(QObject):
                 _viz_log(f"[VizEngine] _render_tick: no decoder and no effect! decoder={self._video_decoder}, effect={self._active_effect}")
 
 
+
+        if (frame is None and self._active_item is not None
+                and self._active_item.source_type == 'audio'):
+            frame = getattr(self, '_ndi_black_frame', None)
 
         if frame is not None:
 
@@ -3826,6 +3885,18 @@ class VisualizerEngine(QObject):
     _EFFECT_CPU_MAX_W = 1920
     _EFFECT_CPU_MAX_H = 1080
 
+    def _visual_effect_time(self, effect, elapsed: float) -> float:
+        clocks = self._visual_effect_clocks
+        key = id(effect)
+        rate = max(0.0, self._effect_speed_multiplier * self._fader_speed_multiplier)
+        previous = clocks.get(key)
+        if previous is None or elapsed < previous[0]:
+            visual_time = elapsed * rate
+        else:
+            visual_time = previous[1] + (elapsed - previous[0]) * rate
+        clocks[key] = (elapsed, visual_time)
+        return visual_time
+
     def _render_effect(self, t: float) -> QImage:
 
         """Render the active generated effect to a QImage.
@@ -3840,6 +3911,11 @@ class VisualizerEngine(QObject):
         # _active_item is the song (video) which has effect_params=None.
         # Use the overlay item's params so the effect renders correctly.
         _effect_source = self._effect_overlay_item if self._effect_overlay_item is not None else self._active_item
+        render_effect = self._active_effect
+        if self._timeline_visual_effects:
+            _effect_source, render_effect, started = next(reversed(self._timeline_visual_effects.values()))
+            t = max(0.0, time.monotonic() - started)
+        t = self._visual_effect_time(render_effect, t)
         raw_params = _effect_source.effect_params if _effect_source is not None else None
         params = raw_params if raw_params is not None else VisualEffectParams()
 
@@ -3879,7 +3955,7 @@ class VisualizerEngine(QObject):
         # ---- GPU FBO path (opt-in) ----
         if self._gpu_renderer is not None:
             img = self._gpu_renderer.render(
-                self._active_effect, ow, oh, t, params
+                render_effect, ow, oh, t, params
             )
             if img is not None:
                 return img
@@ -3913,7 +3989,7 @@ class VisualizerEngine(QObject):
             painter.translate(-cx, -cy)
 
         try:
-            self._active_effect.render(painter, ew, eh, t, params)
+            render_effect.render(painter, ew, eh, t, params)
         except Exception as _eff_err:
             import traceback as _tb
             if not hasattr(self, '_eff_err_count'):

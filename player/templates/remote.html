@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1.0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#1e1e1e">
+    <title>Timeline Player Remote</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #1e1e1e;
+            color: #e0e0e0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            background: #252526;
+            border-bottom: 1px solid #3d3d3d;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .header-title h1 {
+            font-size: 18px;
+            font-weight: 600;
+            color: #c97a50;
+        }
+        
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #808080;
+        }
+        
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #808080;
+        }
+        
+        .status-dot.connected {
+            background: #8b7355;
+            box-shadow: 0 0 8px #8b7355;
+        }
+        
+        .status-dot.disconnected {
+            background: #a04030;
+        }
+        
+        /* Redundancy Status */
+        .redundancy-banner {
+            background: #3d3d3d;
+            padding: 8px 16px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .redundancy-banner.visible {
+            display: flex;
+        }
+        
+        .redundancy-banner.shadow {
+            background: linear-gradient(90deg, #4a3a2a 0%, #3d3d3d 50%, #4a3a2a 100%);
+            color: #c97a50;
+        }
+        
+        .redundancy-banner.live-primary {
+            background: linear-gradient(90deg, #2a4a2a 0%, #3d3d3d 50%, #2a4a2a 100%);
+            color: #7ac950;
+        }
+        
+        .redundancy-banner.live-backup {
+            background: linear-gradient(90deg, #4a2a2a 0%, #3d3d3d 50%, #4a2a2a 100%);
+            color: #c95050;
+        }
+        
+        .redundancy-icon {
+            font-size: 14px;
+        }
+        
+        /* Disabled controls overlay */
+        .controls-disabled .control-btn,
+        .controls-disabled .secondary-btn,
+        .controls-disabled .master-slider,
+        .controls-disabled .blackout-btn {
+            opacity: 0.4;
+            pointer-events: none;
+        }
+        
+        .controls-disabled .go-btn {
+            background: #666;
+        }
+        
+        .shadow-warning {
+            background: rgba(201, 122, 80, 0.1);
+            border: 1px solid #c97a50;
+            border-radius: 8px;
+            padding: 12px;
+            margin: 0 16px 16px 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #c97a50;
+            display: none;
+        }
+        
+        .shadow-warning.visible {
+            display: block;
+        }
+        
+        .force-control-btn {
+            background: transparent;
+            border: 1px solid #c97a50;
+            color: #c97a50;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        
+        .force-control-btn:active {
+            background: rgba(201, 122, 80, 0.2);
+        }
+
+        /* Now Playing */
+        .now-playing {
+            background: linear-gradient(135deg, #2d2520 0%, #252526 100%);
+            padding: 20px;
+            border-bottom: 1px solid #3d3d3d;
+        }
+        
+        .now-playing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .now-playing-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #808080;
+        }
+        
+        .playback-status {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .playback-status.stopped {
+            background: #3d3d3d;
+            color: #808080;
+        }
+        
+        .playback-status.playing {
+            background: #8b7355;
+            color: white;
+            animation: status-pulse 2s ease-in-out infinite;
+        }
+        
+        .playback-status.paused {
+            background: #c97a50;
+            color: white;
+        }
+        
+        @keyframes status-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .current-cue-name {
+            font-size: 24px;
+            font-weight: 600;
+            color: #e0e0e0;
+            margin-bottom: 12px;
+            word-break: break-word;
+        }
+        
+        .time-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .time-value {
+            font-family: 'SF Mono', 'Menlo', 'Monaco', monospace;
+            font-size: 32px;
+            font-weight: 700;
+            color: #c97a50;
+        }
+        
+        .time-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            color: #808080;
+            margin-top: 4px;
+        }
+        
+        .time-remaining {
+            text-align: right;
+        }
+        
+        .time-remaining .time-value {
+            color: #8b7355;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #3d3d3d;
+            border-radius: 3px;
+            margin-top: 16px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #c97a50, #d98a60);
+            border-radius: 3px;
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+        
+        /* Transport Controls */
+        .transport-controls {
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        
+        .main-controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .control-btn {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: none;
+            background: #3d3d3d;
+            color: #e0e0e0;
+            font-size: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            -webkit-appearance: none;
+        }
+        
+        .control-btn:active {
+            transform: scale(0.92);
+        }
+        
+        .control-btn.go-btn {
+            width: 100px;
+            height: 100px;
+            background: #c97a50;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .control-btn.go-btn:active {
+            background: #b96a40;
+        }
+        
+        .control-btn.stop-btn:active {
+            background: #a04030;
+        }
+        
+        .control-btn.pause-btn.active {
+            background: #c97a50;
+            color: white;
+        }
+        
+        .secondary-controls {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+        
+        .secondary-btn {
+            padding: 14px 28px;
+            border-radius: 12px;
+            border: none;
+            background: #3d3d3d;
+            color: #e0e0e0;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            -webkit-appearance: none;
+        }
+        
+        .secondary-btn:active {
+            transform: scale(0.96);
+            background: #4d4d4d;
+        }
+        
+        .secondary-btn.panic-btn {
+            background: #a04030;
+            color: white;
+        }
+        
+        .secondary-btn.panic-btn:active {
+            background: #902020;
+        }
+        
+        /* Master & Blackout */
+        .master-section {
+            padding: 20px 16px;
+            background: #252526;
+            border-top: 1px solid #3d3d3d;
+            border-bottom: 1px solid #3d3d3d;
+        }
+        
+        .master-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        
+        .master-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: #808080;
+        }
+        
+        .master-value {
+            font-family: 'SF Mono', monospace;
+            font-size: 18px;
+            font-weight: 600;
+            color: #c97a50;
+        }
+        
+        .master-slider {
+            width: 100%;
+            height: 44px;
+            -webkit-appearance: none;
+            background: #3d3d3d;
+            border-radius: 8px;
+            outline: none;
+        }
+        
+        .master-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: #c97a50;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .master-slider::-moz-range-thumb {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: #c97a50;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .volume-slider::-webkit-slider-thumb {
+            background: #7a9dc9;
+        }
+        
+        .volume-slider::-moz-range-thumb {
+            background: #7a9dc9;
+        }
+        
+        .blackout-row {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+        
+        .blackout-btn {
+            flex: 1;
+            padding: 16px;
+            border-radius: 12px;
+            border: none;
+            background: #3d3d3d;
+            color: #e0e0e0;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            -webkit-appearance: none;
+        }
+        
+        .blackout-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .blackout-btn.active {
+            background: #a04030;
+            color: white;
+        }
+        
+        /* Cue List */
+        .cue-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 20px;
+        }
+        
+        .cue-header {
+            padding: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #808080;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: #252526;
+            position: sticky;
+            top: 52px;
+            z-index: 50;
+        }
+        
+        .cue-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 12px;
+        }
+        
+        .cue-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            margin-bottom: 8px;
+            background: #252526;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 2px solid transparent;
+        }
+        
+        .cue-item:active {
+            transform: scale(0.98);
+        }
+        
+        .cue-item.selected {
+            border-color: #c97a50;
+            background: #2d2520;
+        }
+        
+        .cue-item.playing {
+            background: linear-gradient(135deg, #3d3020 0%, #2d2520 100%);
+        }
+        
+        .cue-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: #3d3d3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            color: #c97a50;
+            margin-right: 14px;
+            flex-shrink: 0;
+        }
+        
+        .cue-item.selected .cue-number {
+            background: #c97a50;
+            color: white;
+        }
+        
+        .cue-info {
+            flex: 1;
+            min-width: 0;
+        }
+        
+        .cue-name {
+            font-size: 16px;
+            font-weight: 500;
+            color: #e0e0e0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .cue-duration {
+            font-size: 12px;
+            color: #808080;
+            margin-top: 4px;
+        }
+        
+        .cue-playing-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #c97a50;
+            margin-left: 12px;
+            animation: pulse 1s ease-in-out infinite;
+            display: none;
+        }
+        
+        .cue-item.playing .cue-playing-indicator {
+            display: block;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #808080;
+        }
+        
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 380px) {
+            .time-value {
+                font-size: 24px;
+            }
+            
+            .control-btn {
+                width: 60px;
+                height: 60px;
+                font-size: 20px;
+            }
+            
+            .control-btn.go-btn {
+                width: 80px;
+                height: 80px;
+                font-size: 16px;
+            }
+        }
+        
+        @media (min-width: 768px) {
+            .main-container {
+                max-width: 600px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-title">
+                <h1>🎭 Remote</h1>
+            </div>
+            <div class="connection-status">
+                <div class="status-dot" id="statusDot"></div>
+                <span id="statusText">Connecting...</span>
+            </div>
+        </header>
+        
+        <!-- Redundancy Status Banner -->
+        <div class="redundancy-banner" id="redundancyBanner">
+            <span class="redundancy-icon" id="redundancyIcon">🔗</span>
+            <span id="redundancyText">STANDALONE</span>
+        </div>
+        
+        <!-- Shadow Mode Warning -->
+        <div class="shadow-warning" id="shadowWarning">
+            <div>⚠️ This player is in <strong>SHADOW MODE</strong></div>
+            <div style="font-size: 11px; margin-top: 4px; opacity: 0.8;">Controls are disabled. Connect to the PRIMARY player to control playback.</div>
+            <button class="force-control-btn" id="forceControlBtn">Force Control (Testing)</button>
+        </div>
+        
+        <!-- Now Playing -->
+        <section class="now-playing">
+            <div class="now-playing-header">
+                <div class="now-playing-label">Now Playing</div>
+                <div class="playback-status stopped" id="playbackStatus">STOPPED</div>
+            </div>
+            <div class="current-cue-name" id="currentCueName">--</div>
+            <div class="time-display">
+                <div class="time-elapsed">
+                    <div class="time-value" id="timeElapsed">00:00</div>
+                    <div class="time-label">Elapsed</div>
+                </div>
+                <div class="time-remaining">
+                    <div class="time-value" id="timeRemaining">00:00</div>
+                    <div class="time-label">Remaining</div>
+                </div>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </section>
+        
+        <!-- Transport Controls -->
+        <section class="transport-controls">
+            <div class="main-controls">
+                <button class="control-btn" id="prevBtn" title="Previous">⏮</button>
+                <button class="control-btn stop-btn" id="stopBtn" title="Stop">⏹</button>
+                <button class="control-btn go-btn" id="goBtn">GO</button>
+                <button class="control-btn pause-btn" id="pauseBtn" title="Pause">⏸</button>
+                <button class="control-btn" id="nextBtn" title="Next">⏭</button>
+            </div>
+            <div class="secondary-controls">
+                <button class="secondary-btn panic-btn" id="panicBtn">🚨 PANIC</button>
+            </div>
+        </section>
+        
+        <!-- Master & Blackout -->
+        <section class="master-section">
+            <div class="master-header">
+                <span class="master-label">🔊 Volume</span>
+                <span class="master-value" id="volumeValue">100%</span>
+            </div>
+            <input type="range" 
+                   class="master-slider volume-slider" 
+                   id="volumeSlider" 
+                   min="0" 
+                   max="100" 
+                   value="100">
+            
+            <div class="master-header" style="margin-top: 16px;">
+                <span class="master-label">Master Level</span>
+                <span class="master-value" id="masterValue">100%</span>
+            </div>
+            <input type="range" 
+                   class="master-slider" 
+                   id="masterSlider" 
+                   min="0" 
+                   max="100" 
+                   value="100">
+            
+            <div class="blackout-row">
+                <button class="blackout-btn" id="blackoutBtn">⬛ Blackout</button>
+            </div>
+        </section>
+        
+        <!-- Cue List -->
+        <section class="cue-section">
+            <div class="cue-header">Cue List</div>
+            <div class="cue-list" id="cueList">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-state-icon">📋</div>
+                    <p>No cues loaded</p>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <script>
+        // State
+        let state = {
+            isPlaying: false,
+            isPaused: false,
+            selectedCue: -1,
+            playingCue: -1,
+            cues: [],
+            masterLevel: 100,
+            volume: 100,
+            blackout: false,
+            redundancy: {
+                enabled: false,
+                mode: 'standalone',
+                is_active: true,
+                partner_connected: false
+            },
+            controlsDisabled: false,
+            forceControl: false  // Override for testing
+        };
+        
+        // DOM Elements
+        const statusDot = document.getElementById('statusDot');
+        const statusText = document.getElementById('statusText');
+        const playbackStatus = document.getElementById('playbackStatus');
+        const currentCueName = document.getElementById('currentCueName');
+        const timeElapsed = document.getElementById('timeElapsed');
+        const timeRemaining = document.getElementById('timeRemaining');
+        const progressFill = document.getElementById('progressFill');
+        const cueList = document.getElementById('cueList');
+        const emptyState = document.getElementById('emptyState');
+        const goBtn = document.getElementById('goBtn');
+        const stopBtn = document.getElementById('stopBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const panicBtn = document.getElementById('panicBtn');
+        const masterSlider = document.getElementById('masterSlider');
+        const masterValue = document.getElementById('masterValue');
+        const volumeSlider = document.getElementById('volumeSlider');
+        const volumeValue = document.getElementById('volumeValue');
+        const blackoutBtn = document.getElementById('blackoutBtn');
+        const redundancyBanner = document.getElementById('redundancyBanner');
+        const redundancyIcon = document.getElementById('redundancyIcon');
+        const redundancyText = document.getElementById('redundancyText');
+        const shadowWarning = document.getElementById('shadowWarning');
+        const forceControlBtn = document.getElementById('forceControlBtn');
+        const transportControls = document.querySelector('.transport-controls');
+        const masterSection = document.querySelector('.master-section');
+        
+        // Socket.IO Connection
+        const socket = io({
+            transports: ['websocket', 'polling']
+        });
+        
+        socket.on('connect', () => {
+            statusDot.classList.add('connected');
+            statusDot.classList.remove('disconnected');
+            statusText.textContent = 'Connected';
+        });
+        
+        socket.on('disconnect', () => {
+            statusDot.classList.remove('connected');
+            statusDot.classList.add('disconnected');
+            statusText.textContent = 'Disconnected';
+        });
+        
+        socket.on('state_update', (data) => {
+            updateState(data);
+        });
+        
+        // Update state from server
+        function updateState(data) {
+            if (data.is_playing !== undefined) {
+                state.isPlaying = data.is_playing;
+            }
+            if (data.is_paused !== undefined) {
+                state.isPaused = data.is_paused;
+                pauseBtn.classList.toggle('active', state.isPaused);
+            }
+            
+            // Update playback status badge
+            updatePlaybackStatus();
+            
+            if (data.cues !== undefined) {
+                state.cues = data.cues;
+                renderCueList();
+            }
+            if (data.selected_cue !== undefined) {
+                state.selectedCue = data.selected_cue;
+                updateSelectedCue();
+            }
+            if (data.playing_cue !== undefined) {
+                state.playingCue = data.playing_cue;
+                updatePlayingCue();
+            }
+            if (data.current_cue_name !== undefined) {
+                currentCueName.textContent = data.current_cue_name || '--';
+            }
+            if (data.time_elapsed !== undefined) {
+                timeElapsed.textContent = data.time_elapsed;
+            }
+            if (data.time_remaining !== undefined) {
+                timeRemaining.textContent = data.time_remaining;
+            }
+            if (data.progress !== undefined) {
+                progressFill.style.width = data.progress + '%';
+            }
+            if (data.master_level !== undefined) {
+                state.masterLevel = data.master_level;
+                masterSlider.value = data.master_level;
+                masterValue.textContent = data.master_level + '%';
+            }
+            if (data.volume !== undefined) {
+                state.volume = data.volume;
+                volumeSlider.value = data.volume;
+                volumeValue.textContent = data.volume + '%';
+            }
+            if (data.blackout !== undefined) {
+                state.blackout = data.blackout;
+                blackoutBtn.classList.toggle('active', state.blackout);
+            }
+            
+            // Update redundancy state
+            if (data.redundancy !== undefined) {
+                state.redundancy = data.redundancy;
+                updateRedundancyDisplay();
+            }
+            if (data.controls_disabled !== undefined) {
+                state.controlsDisabled = data.controls_disabled && !state.forceControl;
+                updateControlsState();
+            }
+        }
+        
+        // Update redundancy status display
+        function updateRedundancyDisplay() {
+            const r = state.redundancy;
+            
+            // Reset classes
+            redundancyBanner.classList.remove('visible', 'shadow', 'live-primary', 'live-backup');
+            
+            if (!r.enabled || r.mode === 'standalone') {
+                // Standalone mode - hide banner
+                redundancyBanner.classList.remove('visible');
+                return;
+            }
+            
+            redundancyBanner.classList.add('visible');
+            
+            if (r.mode === 'primary') {
+                if (r.is_active) {
+                    redundancyBanner.classList.add('live-primary');
+                    redundancyIcon.textContent = '🟢';
+                    redundancyText.textContent = 'PRIMARY • LIVE' + (r.partner_connected ? ' • Backup Connected' : '');
+                } else {
+                    redundancyBanner.classList.add('shadow');
+                    redundancyIcon.textContent = '👻';
+                    redundancyText.textContent = 'PRIMARY • SHADOW (Backup is LIVE)';
+                }
+            } else if (r.mode === 'backup') {
+                if (r.is_active) {
+                    redundancyBanner.classList.add('live-backup');
+                    redundancyIcon.textContent = '🔴';
+                    redundancyText.textContent = 'BACKUP • LIVE (Takeover Active)';
+                } else {
+                    redundancyBanner.classList.add('shadow');
+                    redundancyIcon.textContent = '👻';
+                    redundancyText.textContent = 'BACKUP • SHADOW' + (r.partner_connected ? ' • Primary Connected' : ' • Waiting for Primary');
+                }
+            }
+        }
+        
+        // Update controls enabled/disabled state
+        function updateControlsState() {
+            const shouldDisable = state.controlsDisabled && !state.forceControl;
+            
+            if (shouldDisable) {
+                transportControls.classList.add('controls-disabled');
+                masterSection.classList.add('controls-disabled');
+                shadowWarning.classList.add('visible');
+            } else {
+                transportControls.classList.remove('controls-disabled');
+                masterSection.classList.remove('controls-disabled');
+                shadowWarning.classList.remove('visible');
+            }
+        }
+        
+        // Force control button handler
+        forceControlBtn.addEventListener('click', () => {
+            state.forceControl = true;
+            state.controlsDisabled = false;
+            updateControlsState();
+            forceControlBtn.textContent = '✓ Force Control Active';
+            forceControlBtn.style.background = 'rgba(201, 122, 80, 0.3)';
+        });
+        
+        // Update playback status badge
+        function updatePlaybackStatus() {
+            playbackStatus.classList.remove('playing', 'paused', 'stopped');
+            if (state.isPlaying && state.isPaused) {
+                playbackStatus.textContent = 'PAUSED';
+                playbackStatus.classList.add('paused');
+            } else if (state.isPlaying) {
+                playbackStatus.textContent = 'PLAYING';
+                playbackStatus.classList.add('playing');
+            } else {
+                playbackStatus.textContent = 'STOPPED';
+                playbackStatus.classList.add('stopped');
+            }
+        }
+        
+        // Render cue list
+        function renderCueList() {
+            if (state.cues.length === 0) {
+                cueList.innerHTML = '';
+                cueList.appendChild(emptyState);
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            cueList.innerHTML = state.cues.map((cue, index) => `
+                <div class="cue-item" data-index="${index}">
+                    <div class="cue-number">${index + 1}</div>
+                    <div class="cue-info">
+                        <div class="cue-name">${escapeHtml(cue.name || 'Untitled')}</div>
+                        <div class="cue-duration">${cue.duration || ''}</div>
+                    </div>
+                    <div class="cue-playing-indicator"></div>
+                </div>
+            `).join('');
+            
+            // Add click handlers
+            document.querySelectorAll('.cue-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const index = parseInt(item.dataset.index);
+                    selectCue(index);
+                });
+            });
+            
+            updateSelectedCue();
+            updatePlayingCue();
+        }
+        
+        // Update selected cue highlighting
+        function updateSelectedCue() {
+            document.querySelectorAll('.cue-item').forEach((item, index) => {
+                item.classList.toggle('selected', index === state.selectedCue);
+            });
+        }
+        
+        // Update playing cue indicator
+        function updatePlayingCue() {
+            document.querySelectorAll('.cue-item').forEach((item, index) => {
+                item.classList.toggle('playing', index === state.playingCue && state.isPlaying);
+            });
+        }
+        
+        // API Calls
+        async function apiCall(endpoint, method = 'POST') {
+            try {
+                const response = await fetch(endpoint, { method });
+                return await response.json();
+            } catch (error) {
+                console.error('API error:', error);
+                return { success: false, error: error.message };
+            }
+        }
+        
+        // Select cue
+        async function selectCue(index) {
+            // Immediate visual feedback
+            state.selectedCue = index;
+            updateSelectedCue();
+            // Send to server
+            await apiCall(`/api/goto/${index}`);
+        }
+        
+        // Button handlers
+        goBtn.addEventListener('click', async () => {
+            await apiCall('/api/go');
+        });
+        
+        stopBtn.addEventListener('click', async () => {
+            await apiCall('/api/stop');
+        });
+        
+        pauseBtn.addEventListener('click', async () => {
+            await apiCall('/api/pause');
+        });
+        
+        prevBtn.addEventListener('click', async () => {
+            await apiCall('/api/prev');
+        });
+        
+        nextBtn.addEventListener('click', async () => {
+            await apiCall('/api/next');
+        });
+        
+        panicBtn.addEventListener('click', async () => {
+            await apiCall('/api/panic');
+        });
+        
+        blackoutBtn.addEventListener('click', async () => {
+            await apiCall('/api/blackout');
+        });
+        
+        // Master slider
+        let masterTimeout;
+        masterSlider.addEventListener('input', (e) => {
+            const value = parseInt(e.target.value);
+            masterValue.textContent = value + '%';
+            
+            // Debounce API call
+            clearTimeout(masterTimeout);
+            masterTimeout = setTimeout(() => {
+                apiCall(`/api/master/${value}`);
+            }, 50);
+        });
+        
+        // Volume slider
+        let volumeTimeout;
+        volumeSlider.addEventListener('input', (e) => {
+            const value = parseInt(e.target.value);
+            volumeValue.textContent = value + '%';
+            
+            // Debounce API call
+            clearTimeout(volumeTimeout);
+            volumeTimeout = setTimeout(() => {
+                apiCall(`/api/volume/${value}`);
+            }, 50);
+        });
+        
+        // Utility functions
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+        
+        // Initial state fetch
+        fetch('/api/state')
+            .then(r => r.json())
+            .then(data => updateState(data))
+            .catch(err => console.error('Failed to fetch initial state:', err));
+    </script>
+</body>
+</html>

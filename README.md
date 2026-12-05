@@ -37,6 +37,38 @@ pyinstaller --noconsole --onedir --name TimelineEditor \
 	- Output: `dist/TimelineEditor-Setup.exe`
 	- Optional: set `SetupIconFile=assets\icon.ico` and update `AppVersion`.
 
+### Icons
+
+- Source: `assets/logo.svg` (editable vector)
+- Generate PNG/ICO/ICNS:
+```
+pip install pillow cairosvg icns
+python scripts/generate_icons.py
+```
+- Outputs:
+  - `assets/png/icon_*.png`
+  - `assets/icon.ico` (Windows)
+  - `assets/icon.icns` (macOS)
+
+### Windows CI Build (GitHub Actions)
+
+- A workflow at `.github/workflows/windows-build.yml` builds the Windows EXE using `TimelineEditor.spec` and compiles the installer with Inno Setup.
+- Artifacts uploaded:
+	- `dist/TimelineEditor/TimelineEditor.exe`
+	- `installer_out/TimelineEditor-Setup.exe`
+
+### Local Windows build script
+
+- Use PowerShell to build locally:
+```
+pwsh -File scripts/build_windows.ps1
+```
+- The script:
+	- Uses `.venv` if present or system Python.
+	- Installs PyInstaller if missing.
+	- Builds using `TimelineEditor.spec` (onedir).
+	- Compiles `installer.iss` if Inno Setup is installed.
+
 - VS Code Task:
 	- Use the task "Build TimelineEditor (PyInstaller onedir)" from the Command Palette to build.
 	- If `assets\icon.ico` exists, the EXE will show your icon.

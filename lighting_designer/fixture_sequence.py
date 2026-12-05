@@ -35,6 +35,9 @@ class SequenceMarker:
     name: str = "Marker"
     looks: list[FixtureLook] = field(default_factory=list)
     interpolation: dict[str, str] = field(default_factory=dict)
+    # Interpolation of the segment leaving this marker toward the next one:
+    # "smooth" fades between the two looks, "step" snaps (no interpolation).
+    segment_mode: str = "smooth"
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -42,6 +45,7 @@ class SequenceMarker:
             "name": self.name,
             "looks": [look.to_dict() for look in self.looks],
             "interpolation": dict(self.interpolation),
+            "segment_mode": self.segment_mode,
         }
 
     @classmethod
@@ -51,6 +55,7 @@ class SequenceMarker:
             name=str(data.get("name", "Marker")),
             looks=[FixtureLook.from_dict(item) for item in data.get("looks", [])],
             interpolation=dict(data.get("interpolation", {}) or {}),
+            segment_mode=str(data.get("segment_mode", "smooth")),
         )
 
     @classmethod
@@ -87,6 +92,8 @@ class FixtureSequence:
     distribution: str = "simultaneous"
     stagger_seconds: float = 0.0
     intensity_only_distribution: bool = True
+    move_in_black: bool = False
+    pre_position_seconds: float = 1.0
     markers: list[SequenceMarker] = field(default_factory=list)
     version: int = 1
 
@@ -107,6 +114,8 @@ class FixtureSequence:
             "distribution": self.distribution,
             "stagger_seconds": max(0.0, float(self.stagger_seconds)),
             "intensity_only_distribution": bool(self.intensity_only_distribution),
+            "move_in_black": bool(self.move_in_black),
+            "pre_position_seconds": max(0.0, float(self.pre_position_seconds)),
             "markers": [marker.to_dict() for marker in self.sorted_markers()],
         }
 
@@ -129,6 +138,8 @@ class FixtureSequence:
             intensity_only_distribution=bool(
                 data.get("intensity_only_distribution", True)
             ),
+            move_in_black=bool(data.get("move_in_black", False)),
+            pre_position_seconds=max(0.0, float(data.get("pre_position_seconds", 1.0))),
             markers=[
                 SequenceMarker.from_dict(marker)
                 for marker in data.get("markers", [])
@@ -144,23 +155,24 @@ class FixtureSequence:
 
     def marker_time(self, elapsed: float) -> float:
         """Return local sequence time after speed and loop handling."""
-        duration = self.effective_duration()
-        if duration <= 0.0:
+        raw = max(0.0, self.duration)
+        if raw <= 0.0:
             return 0.0
         if elapsed < 0.0:
             return 0.0
+        scaled = elapsed * max(0.01, self.speed_multiplier)
         if not self.loop:
-            return min(elapsed * self.speed_multiplier, duration)
-        if self.loop_count > 0 and elapsed >= duration * self.loop_count:
-            return duration
-        return (elapsed * self.speed_multiplier) % duration
+            return min(scaled, raw)
+        if self.loop_count > 0 and elapsed >= self.effective_duration() * self.loop_count:
+            return raw
+        return scaled % raw
 
     def ordered_fixture_ids(self, fixtures: Iterable[Any]) -> list[str]:
         """Order current group members for visual distribution modes."""
         members = list(fixtures)
-        members.sort(key=lambda fixture: (
-            float(getattr(fixture, "location_x", getattr(fixture, "stage_x", getattr(fixture, "x", 0.0)))),
-            str(getattr(fixture, "id", "")),
+        # Stable sort keeps group order for fixtures sharing a layout X.
+        members.sort(key=lambda fixture: float(
+            getattr(fixture, "location_x", getattr(fixture, "stage_x", getattr(fixture, "x", 0.0)))
         ))
         if self.distribution == "right_to_left":
             members.reverse()
@@ -169,10 +181,12 @@ class FixtureSequence:
         return [str(getattr(fixture, "id", fixture)) for fixture in members]
 
     def fixture_start_offset(self, index: int, fixture_count: int) -> float:
-        if self.distribution == "simultaneous" or fixture_count <= 1:
+        # A per-fixture offset staggers each light's start; honor it whenever
+        # set, regardless of distribution (distribution only controls order).
+        if fixture_count <= 1 or index <= 0:
             return 0.0
-        if self.distribution in {"left_to_right", "right_to_left", "alternating"}:
-            return max(0.0, self.stagger_seconds) * index
+        if self.stagger_seconds > 0.0:
+            return self.stagger_seconds * index
         return 0.0
 
 
@@ -197,10 +211,20 @@ def evaluate_look(sequence: FixtureSequence, local_time: float) -> dict[str, Any
     markers = sequence.sorted_markers()
     if not markers:
         return {}
-    if local_time <= markers[0].time:
+    if len(markers) == 1:
         return _first_look_values(markers[0])
-    if local_time >= markers[-1].time:
-        return _first_look_values(markers[-1])
+    first, last = markers[0], markers[-1]
+    before_first = local_time < first.time
+    after_last = local_time > last.time
+    if before_first or after_last:
+        if not sequence.loop:
+            # Non-looping: hold the nearest end marker.
+            return _first_look_values(first if before_first else last)
+        # Looping: the wrap from the last marker back to the first never
+        # interpolates — hold the last marker's look until playback restarts
+        # at the first marker.
+        return _first_look_values(last)
+    result: dict[str, Any] = {}
     for index in range(len(markers) - 1):
         left, right = markers[index], markers[index + 1]
         if left.time <= local_time <= right.time:
@@ -208,9 +232,12 @@ def evaluate_look(sequence: FixtureSequence, local_time: float) -> dict[str, Any
             amount = 0.0 if span <= 0.0 else (local_time - left.time) / span
             left_values = _first_look_values(left)
             right_values = _first_look_values(right)
-            result: dict[str, Any] = {}
             for key, start_value in left_values.items():
-                mode = right.interpolation.get(key, left.interpolation.get(key, "smooth"))
+                # The segment's own mode (set by clicking the line between
+                # markers) wins; fall back to any legacy per-key mode.
+                mode = left.segment_mode or right.interpolation.get(
+                    key, left.interpolation.get(key, "smooth")
+                )
                 result[key] = interpolate_value(
                     start_value, right_values.get(key, start_value), amount, mode
                 )

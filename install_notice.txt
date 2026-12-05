@@ -1,0 +1,5 @@
+NOTE: This is a large installation.
+
+The Lighting Design Suite (Timeline Editor, Timeline Player, and Lighting Designer) requires approximately 1.5 GB of disk space.
+
+Please ensure you have sufficient free space on the selected drive before proceeding.

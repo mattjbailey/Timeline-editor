@@ -56,3 +56,14 @@ debug.txt
 
 # Project-specific generated files
 timeline/build_info.json
+
+# Installer outputs and diagnostics
+installer_build/
+installer_out/
+procmon/
+build_deps/libltc/
+song_timelines/
+smpte_input.wav
+/*.txt
+!/requirements*.txt
+!/install_notice.txt

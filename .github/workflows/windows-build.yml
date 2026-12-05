@@ -1,0 +1,97 @@
+name: Windows Build
+
+on:
+  push:
+    branches:
+      - '**'
+    tags:
+      - 'v*'
+  pull_request:
+    branches:
+      - '**'
+  release:
+    types: [ published ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Show Python version
+        shell: powershell
+        run: |
+          python --version
+
+      - name: Install dependencies
+        shell: powershell
+        run: |
+          python -m pip install --upgrade pip
+          if (Test-Path 'requirements.txt') { pip install -r requirements.txt }
+          pip install pyinstaller pillow cairosvg icns
+
+      - name: Generate build info
+        shell: powershell
+        run: |
+          python - << 'PY'
+          import os, json, datetime
+          here = os.getcwd()
+          target = os.path.join(here, 'timeline', 'build_info.json')
+          os.makedirs(os.path.dirname(target), exist_ok=True)
+          info = { 'build_time': datetime.datetime.utcnow().isoformat() + 'Z' }
+          with open(target, 'w', encoding='utf-8') as f:
+              json.dump(info, f, indent=2)
+          print('Wrote', target)
+          PY
+
+      - name: Generate icons from SVG
+        shell: powershell
+        run: |
+          if (Test-Path 'scripts/generate_icons.py') { python scripts/generate_icons.py } else { Write-Host 'Icon generator not found' }
+
+      - name: Build executable with PyInstaller (spec)
+        shell: powershell
+        run: |
+          # Clean previous builds
+          if (Test-Path 'dist') { Remove-Item -Recurse -Force 'dist' }
+          if (Test-Path 'build') { Remove-Item -Recurse -Force 'build' }
+          # Build using spec (onedir)
+          pyinstaller --noconfirm --clean TimelineEditor.spec
+
+      - name: Install Inno Setup
+        shell: powershell
+        run: |
+          choco install innosetup -y
+
+      - name: Build Windows installer (Inno Setup)
+        shell: powershell
+        env:
+          VERSION: ${{ github.run_number }}
+        run: |
+          $iscc = (Get-Command iscc.exe -ErrorAction SilentlyContinue)
+          if (-not $iscc) {
+            $iscc = 'C:\\Program Files\\Inno Setup 6\\ISCC.exe'
+          }
+          if (-not (Test-Path $iscc)) {
+            throw "ISCC (Inno Setup) not found"
+          }
+          # Create output directory
+          New-Item -ItemType Directory -Force -Path installer_out | Out-Null
+          # Compile installer script
+          & $iscc installer.iss /DAppVersion=$env:VERSION /O"installer_out"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-build
+          path: |
+            dist\Timeline\Timeline.exe
+            installer_out\*.exe
